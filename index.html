@@ -2,296 +2,368 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0066cc">
 <title>Blind Test 🎵</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎵%3C/text%3E%3C/svg%3E">
 <style>
-:root {
-  --orange: #ff9933;
-  --vert:   #99cc00;
-  --bleu:   #0066cc;
-  --rose:   #cc0066;
-  --ciel:   #c7def1;
-  --white:  #ffffff;
-  --card:   rgba(255,255,255,0.15);
-  --card2:  rgba(255,255,255,0.25);
+:root{
+  --orange:#ff9933;--vert:#99cc00;--bleu:#0066cc;--rose:#cc0066;--ciel:#c7def1;
+  --glass:rgba(255,255,255,.15);--glass2:rgba(255,255,255,.25);--line:rgba(255,255,255,.3);
+  --shade:rgba(0,0,0,.22);--ok:#2ecc71;--ko:#e74c3c;
 }
 *{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
 body{
-  font-family:'Segoe UI',Arial,sans-serif;
-  min-height:100vh;
-  background: linear-gradient(135deg, #0066cc 0%, #cc0066 50%, #ff9933 100%);
-  color:#fff;
+  font-family:'Segoe UI',system-ui,Arial,sans-serif;min-height:100vh;color:#fff;
+  background:linear-gradient(135deg,#0066cc 0%,#cc0066 50%,#ff9933 100%) fixed;
+  -webkit-tap-highlight-color:transparent;overflow-x:hidden;
 }
-
+button{font-family:inherit;cursor:pointer}
+button:disabled{cursor:default}
 header{
-  background:rgba(0,0,0,0.2);
-  backdrop-filter:blur(10px);
-  padding:.85rem 1.25rem;
-  display:flex;align-items:center;justify-content:space-between;
-  border-bottom:2px solid rgba(255,255,255,0.2);
+  background:var(--shade);backdrop-filter:blur(10px);padding:.7rem 1.1rem;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  border-bottom:2px solid rgba(255,255,255,.2);
 }
-.logo{display:flex;align-items:center;gap:10px}
-.logo-title{font-size:1.2rem;font-weight:800;letter-spacing:.5px;color:#fff}
-.logo-title span{color:var(--ciel)}
+.logo{font-size:1.15rem;font-weight:800;letter-spacing:.5px}
+.logo span{color:var(--ciel)}
+.hdr-right{display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:.9rem}
+.code-pill{background:#fff;color:var(--bleu);border-radius:20px;padding:4px 12px;font-weight:800;letter-spacing:2px}
+.hidden{display:none!important}
 
-.screen{display:none}.screen.active{display:block}
-.prog-wrap{height:6px;background:rgba(0,0,0,0.2);overflow:hidden}
-.prog-fill{height:100%;transition:width .4s;background:#fff}
-
-/* CARDS */
-.card{
-  background:var(--card);
-  backdrop-filter:blur(12px);
-  border:1px solid rgba(255,255,255,0.3);
-  border-radius:20px;
-  padding:1.5rem;
-}
-
-/* START */
-.start-wrap{max-width:460px;margin:0 auto;padding:2rem 1.25rem;text-align:center}
-.hero-icon{font-size:4rem;margin-bottom:.75rem;display:block;filter:drop-shadow(0 4px 12px rgba(0,0,0,0.3))}
-h1{font-size:2rem;font-weight:800;margin-bottom:.4rem;text-shadow:0 2px 8px rgba(0,0,0,0.3)}
+.screen{display:none;animation:fade .3s ease}
+.screen.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.wrap{max-width:480px;margin:0 auto;padding:1.75rem 1rem 2.5rem;text-align:center}
+.wrap-wide{max-width:1200px;margin:0 auto;padding:1.5rem 1.25rem 2.5rem}
+.card{background:var(--glass);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:20px;padding:1.25rem}
+.hero{font-size:4rem;display:block;margin-bottom:.5rem;filter:drop-shadow(0 4px 12px rgba(0,0,0,.3))}
+h1{font-size:2rem;font-weight:800;margin-bottom:.4rem;text-shadow:0 2px 8px rgba(0,0,0,.3);line-height:1.15}
 h1 .acc{color:var(--ciel)}
-.sub{font-size:.9rem;color:rgba(255,255,255,0.85);line-height:1.7;margin-bottom:1.75rem}
+h2{font-size:1.35rem;font-weight:800;margin-bottom:1rem}
+.sub{font-size:.95rem;color:rgba(255,255,255,.88);line-height:1.6;margin-bottom:1.5rem}
+.muted{color:rgba(255,255,255,.7);font-size:.85rem}
 
-.name-row{margin-bottom:1.1rem;text-align:left}
-.name-row label{font-size:.85rem;color:rgba(255,255,255,0.8);display:block;margin-bottom:6px;font-weight:600}
-.name-row input{
-  width:100%;padding:.75rem 1rem;border-radius:12px;
-  border:2px solid rgba(255,255,255,0.3);
-  background:rgba(255,255,255,0.15);
-  backdrop-filter:blur(8px);
-  color:#fff;font-size:1rem;
-}
-.name-row input::placeholder{color:rgba(255,255,255,0.5)}
-.name-row input:focus{outline:none;border-color:#fff;background:rgba(255,255,255,0.25)}
+.btn{border:none;border-radius:30px;font-weight:800;font-size:1.05rem;padding:.95rem 2rem;
+  transition:transform .1s,box-shadow .15s,background .15s;box-shadow:0 4px 18px rgba(0,0,0,.2)}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,0,0,.3)}
+.btn:active:not(:disabled){transform:scale(.97)}
+.btn:disabled{opacity:.5}
+.btn-main{background:#fff;color:var(--bleu)}
+.btn-ghost{background:var(--glass);color:#fff;border:2px solid rgba(255,255,255,.45);box-shadow:none}
+.btn-ghost:hover:not(:disabled){background:var(--glass2)}
+.btn-block{display:block;width:100%}
+.btn-sm{font-size:.85rem;padding:.5rem 1.1rem}
+.stack{display:flex;flex-direction:column;gap:.8rem}
 
-.nb-row{display:flex;align-items:center;gap:10px;justify-content:center;margin-bottom:1.75rem}
-.nb-row label{font-size:.9rem;color:rgba(255,255,255,0.8);font-weight:600}
-.nb-row select{
-  padding:7px 12px;border-radius:10px;
-  border:2px solid rgba(255,255,255,0.3);
-  font-size:.9rem;
-  background:rgba(255,255,255,0.15);
-  backdrop-filter:blur(8px);
-  color:#fff;
-}
-.nb-row select option{background:#0066cc;color:#fff}
+.choice-big{display:flex;align-items:center;gap:1rem;text-align:left;padding:1.2rem 1.3rem;border-radius:20px;
+  background:var(--glass);border:2px solid var(--line);color:#fff;backdrop-filter:blur(10px);transition:transform .12s,background .15s}
+.choice-big:hover{transform:translateY(-3px);background:var(--glass2)}
+.choice-big .ic{font-size:2.4rem}
+.choice-big b{display:block;font-size:1.1rem}
+.choice-big small{font-size:.85rem;opacity:.85}
 
-.start-btn{
-  background:#fff;border:none;color:var(--bleu);
-  font-size:1.1rem;font-weight:800;padding:1rem 3rem;
-  border-radius:30px;cursor:pointer;
-  transition:transform .1s,box-shadow .15s;
-  letter-spacing:.5px;
-  box-shadow:0 4px 20px rgba(0,0,0,0.2);
-}
-.start-btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,0,0,0.3)}
-.start-btn:active{transform:scale(.97)}
+label.lbl{display:block;text-align:left;font-size:.85rem;font-weight:700;color:rgba(255,255,255,.85);margin:0 0 6px}
+.field{margin-bottom:1rem}
+input.inp,select.inp{width:100%;padding:.8rem 1rem;border-radius:12px;border:2px solid var(--line);
+  background:var(--glass);color:#fff;font-size:1.05rem;font-family:inherit}
+input.inp::placeholder{color:rgba(255,255,255,.5)}
+input.inp:focus,select.inp:focus{outline:none;border-color:#fff;background:var(--glass2)}
+select.inp option{background:#0066cc}
+input.code-inp{font-size:2rem;text-align:center;letter-spacing:.5em;font-weight:800;padding-left:1.5rem}
+.err{background:rgba(231,76,60,.35);border:2px solid rgba(255,255,255,.4);border-radius:12px;padding:.7rem;margin-bottom:1rem;font-weight:700;font-size:.9rem}
 
-.lb-link{
-  margin-top:1.25rem;background:none;border:2px solid rgba(255,255,255,0.4);
-  color:#fff;font-size:.9rem;font-weight:600;
-  cursor:pointer;border-radius:30px;padding:.6rem 1.5rem;
-  display:inline-block;transition:background .15s;
-}
-.lb-link:hover{background:rgba(255,255,255,0.15)}
+.themes{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:1rem}
+.theme{padding:.85rem .6rem;border-radius:14px;border:2px solid var(--line);background:var(--glass);color:#fff;font-weight:700;font-size:.92rem;line-height:1.3;transition:all .15s}
+.theme .n{display:block;font-size:.72rem;opacity:.75;font-weight:600}
+.theme.on{background:#fff;color:var(--bleu);border-color:#fff}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:.25rem}
 
-/* GAME */
-.game-wrap{max-width:600px;margin:0 auto;padding:1.25rem 1rem}
-.topline{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}
-.qnum{font-size:.8rem;color:rgba(255,255,255,0.7);letter-spacing:.5px;text-transform:uppercase;font-weight:600}
-.player-tag{font-size:.85rem;color:#fff;font-weight:700;background:rgba(0,0,0,0.2);padding:4px 12px;border-radius:20px}
+/* LOBBY */
+.lobby{display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:1.5rem;align-items:start}
+@media(max-width:800px){.lobby{grid-template-columns:1fr}}
+.join-box{text-align:center}
+.join-url{font-size:.95rem;font-weight:700;word-break:break-all;margin:.4rem 0 1rem}
+.big-code{font-size:clamp(3rem,9vw,5.5rem);font-weight:900;letter-spacing:.15em;line-height:1;margin:.25rem 0 .75rem;text-shadow:0 4px 15px rgba(0,0,0,.3)}
+#qr{background:#fff;padding:12px;border-radius:16px;display:inline-block;margin-bottom:.5rem}
+#qr img,#qr canvas{display:block;width:200px;height:200px}
+.plist{display:flex;flex-wrap:wrap;gap:.6rem;min-height:3rem;align-content:flex-start}
+.pchip{background:#fff;color:var(--bleu);font-weight:800;border-radius:30px;padding:.55rem 1rem;font-size:1.05rem;border:none;animation:pop .35s ease}
+.pchip:hover{background:#ffe0e0;color:var(--ko)}
+@keyframes pop{0%{transform:scale(.5);opacity:0}70%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
+.lobby-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
 
-.reflect-banner{
-  text-align:center;padding:.75rem;border-radius:14px;
-  background:rgba(0,0,0,0.2);border:1px solid rgba(255,255,255,0.2);
-  font-size:.95rem;font-weight:700;margin-bottom:1rem;color:#fff;
-}
+/* HOST QUESTION */
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1rem;flex-wrap:wrap}
+.qtag{background:var(--shade);border-radius:20px;padding:6px 14px;font-weight:800;font-size:1rem}
+.qmid{display:flex;align-items:center;justify-content:center;gap:2.5rem;margin:1rem 0 1.75rem;flex-wrap:wrap}
+.ring{position:relative;width:150px;height:150px}
+.ring svg{transform:rotate(-90deg);width:150px;height:150px}
+.ring .bg{stroke:rgba(255,255,255,.2)}
+.ring .fg{stroke:#fff;transition:stroke .3s}
+.ring.warn .fg{stroke:#ffd23f}
+.ring-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:3.2rem;font-weight:900}
+.ring.warn .ring-num{animation:tick .5s infinite}
+@keyframes tick{50%{transform:scale(1.1)}}
+.eq{display:flex;align-items:flex-end;gap:6px;height:70px}
+.eq i{display:block;width:12px;border-radius:6px;background:#fff;animation:eq 1s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:-.2s}.eq i:nth-child(3){animation-delay:-.45s}.eq i:nth-child(4){animation-delay:-.7s}.eq i:nth-child(5){animation-delay:-.1s}
+.eq.paused i{animation-play-state:paused;opacity:.4}
+@keyframes eq{0%,100%{height:15%}50%{height:100%}}
+.answered{font-size:1.3rem;font-weight:800;text-align:center}
+.answered small{display:block;font-size:.85rem;font-weight:600;opacity:.75}
 
-.timer-box{display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem}
-.timer-circle{
-  width:70px;height:70px;border-radius:50%;
-  border:5px solid rgba(255,255,255,0.4);
-  background:rgba(0,0,0,0.2);
-  display:flex;align-items:center;justify-content:center;
-  font-size:1.6rem;font-weight:800;color:#fff;
-  transition:border-color .3s;
-  box-shadow:0 4px 15px rgba(0,0,0,0.2);
-}
-.timer-circle.warn{border-color:#fff;background:rgba(204,0,102,0.5);animation:tick .5s infinite}
-@keyframes tick{0%{transform:scale(1)}50%{transform:scale(1.08)}100%{transform:scale(1)}}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.opt{position:relative;padding:1.1rem 1rem;border-radius:18px;border:3px solid rgba(255,255,255,.3);display:flex;align-items:center;gap:14px;
+  color:#fff;text-align:left;line-height:1.25;box-shadow:0 4px 15px rgba(0,0,0,.15);transition:transform .12s,opacity .3s,filter .3s;min-height:84px}
+.opt .ic{font-size:2rem;width:38px;text-align:center;flex-shrink:0}
+.opt .l1{font-weight:800;font-size:1.05rem}
+.opt .l2{font-size:.85rem;opacity:.92;font-style:italic;margin-top:2px}
+.opt .cnt{margin-left:auto;background:rgba(0,0,0,.25);border-radius:14px;padding:3px 10px;font-weight:800;font-size:1rem}
+.o0{background:linear-gradient(135deg,#ff9933,#e67300)}
+.o1{background:linear-gradient(135deg,#99cc00,#6ea800)}
+.o2{background:linear-gradient(135deg,#0066cc,#004fa3)}
+.o3{background:linear-gradient(135deg,#cc0066,#9a004d)}
+.host .opt{min-height:110px}
+.host .opt .l1{font-size:clamp(1.05rem,2.2vw,1.6rem)}
+.host .opt .l2{font-size:clamp(.85rem,1.6vw,1.15rem)}
+.opt.dim{opacity:.35;filter:grayscale(.6)}
+.opt.clickable{cursor:pointer;font-family:inherit;width:100%}
+.opt.clickable:hover:not(:disabled){transform:translateY(-3px)}
+.opt.clickable:disabled{cursor:default}
+.opt.sel{border-color:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.55)}
+.opt.good{border-color:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.55),0 8px 30px rgba(0,0,0,.3);transform:scale(1.02)}
+.opt.good::after{content:'✓';position:absolute;top:-12px;right:-10px;background:#fff;color:var(--ok);width:34px;height:34px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.3rem;box-shadow:0 2px 8px rgba(0,0,0,.3)}
 
-/* ANSWERS */
-.ans-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:1rem}
-@media(max-width:480px){.ans-grid{grid-template-columns:1fr}}
-.ans-btn{
-  padding:1.1rem .9rem;border-radius:16px;border:2px solid rgba(255,255,255,0.3);
-  font-size:.95rem;font-weight:700;cursor:pointer;
-  display:flex;align-items:center;gap:12px;
-  transition:transform .12s,box-shadow .12s,filter .12s;
-  color:#fff;text-align:left;line-height:1.3;
-  box-shadow:0 4px 15px rgba(0,0,0,0.15);
-}
-.ans-btn:hover:not(:disabled){transform:translateY(-3px);box-shadow:0 8px 25px rgba(0,0,0,0.25)}
-.ans-btn:active:not(:disabled){transform:scale(.97)}
-.ans-btn:disabled{cursor:default;transform:none}
-.ans-icon{font-size:2rem;flex-shrink:0;line-height:1;width:36px;text-align:center}
-.ans-artist{font-size:.92rem;font-weight:800}
-.ans-title{font-size:.78rem;opacity:.9;font-weight:500;margin-top:2px;font-style:italic}
+/* HOST REVEAL */
+.reveal{display:grid;grid-template-columns:1.4fr 1fr;gap:1.5rem;align-items:start}
+@media(max-width:900px){.reveal{grid-template-columns:1fr}}
+.ans-card{display:flex;gap:1.25rem;align-items:center;margin-bottom:1.25rem}
+.ans-card img{width:130px;height:130px;border-radius:14px;object-fit:cover;box-shadow:0 6px 20px rgba(0,0,0,.35);background:var(--glass);flex-shrink:0}
+.ans-card .k{font-size:.8rem;text-transform:uppercase;letter-spacing:1px;opacity:.75;font-weight:700}
+.ans-card .big{font-size:clamp(1.5rem,3.4vw,2.4rem);font-weight:900;line-height:1.1;margin:.2rem 0}
+.ans-card .src{font-size:.92rem;opacity:.85}
+.lb{list-style:none}
+.lb li{display:flex;align-items:center;gap:.75rem;padding:.6rem .4rem;border-bottom:1px solid rgba(255,255,255,.15);font-weight:700}
+.lb li:last-child{border-bottom:none}
+.lb .rk{width:2rem;text-align:center;font-size:1.2rem}
+.lb .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb .pts{font-weight:900;font-size:1.1rem}
+.lb .dl{font-size:.8rem;color:#d4ffb0;min-width:3.2rem;text-align:right}
+.next-row{display:flex;gap:.75rem;margin-top:1.25rem;flex-wrap:wrap}
 
-.ans-btn.a0{background:linear-gradient(135deg,#ff9933,#e67300)}
-.ans-btn.a1{background:linear-gradient(135deg,#99cc00,#6ea800)}
-.ans-btn.a2{background:linear-gradient(135deg,#0066cc,#004fa3)}
-.ans-btn.a3{background:linear-gradient(135deg,#cc0066,#9a004d)}
+/* PODIUM */
+.podium{display:flex;justify-content:center;align-items:flex-end;gap:1rem;margin:2rem 0 1.5rem}
+.pod{width:min(30%,200px);text-align:center;animation:rise .8s ease both}
+.pod .who{font-weight:900;font-size:1.15rem;margin-bottom:.4rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pod .sc{font-size:.9rem;opacity:.85;margin-bottom:.5rem}
+.pod .blk{background:var(--glass2);border:2px solid rgba(255,255,255,.4);border-radius:16px 16px 0 0;display:flex;align-items:flex-start;justify-content:center;padding-top:.75rem;font-size:2.6rem}
+.pod.p1 .blk{height:200px;background:rgba(255,215,0,.35)}.pod.p2 .blk{height:150px}.pod.p3 .blk{height:110px}
+.pod.p1{animation-delay:.6s}.pod.p2{animation-delay:.3s}
+@keyframes rise{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+.confetti i{position:absolute;top:-20px;width:10px;height:16px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 
-.ans-btn.selected{border-color:#fff;border-width:3px;box-shadow:0 0 0 3px rgba(255,255,255,0.4)}
-.ans-btn:disabled.a0,.ans-btn:disabled.a1,.ans-btn:disabled.a2,.ans-btn:disabled.a3{opacity:.6}
-
-.fb-bar{
-  display:none;text-align:center;padding:.75rem;font-weight:800;font-size:1rem;
-  border-radius:12px;margin-bottom:.75rem;
-}
-.fb-bar.recorded{background:rgba(255,255,255,0.2);color:#fff;border:2px solid rgba(255,255,255,0.4);display:block;backdrop-filter:blur(8px)}
-.fb-bar.timeout{background:rgba(204,0,102,0.3);color:#fff;border:2px solid rgba(255,255,255,0.3);display:block}
-
-.nxt-btn{
-  width:100%;padding:.9rem;background:#fff;border:none;
-  color:var(--bleu);font-size:1rem;font-weight:800;border-radius:14px;
-  cursor:pointer;display:none;transition:transform .1s,box-shadow .15s;
-  box-shadow:0 4px 15px rgba(0,0,0,0.2);
-}
-.nxt-btn:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(0,0,0,0.25)}
-.nxt-btn.vis{display:block}
-
-/* END */
-.end-wrap{max-width:500px;margin:0 auto;padding:2.5rem 1.25rem;text-align:center}
-.big-score{font-size:4rem;font-weight:800;margin:1rem 0;text-shadow:0 4px 15px rgba(0,0,0,0.3)}
-.rank-txt{font-size:1rem;color:rgba(255,255,255,0.85);margin-bottom:2rem;line-height:1.5}
-.btn-row{display:flex;flex-direction:column;gap:.75rem;align-items:center}
-.end-btn{
-  border:none;font-size:1rem;font-weight:700;padding:.9rem 2.5rem;
-  border-radius:30px;cursor:pointer;width:100%;max-width:300px;
-  transition:transform .1s,box-shadow .15s;box-shadow:0 4px 15px rgba(0,0,0,0.2);
-}
-.end-btn:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(0,0,0,0.3)}
-.end-btn.primary{background:#fff;color:var(--bleu)}
-.end-btn.secondary{background:rgba(255,255,255,0.15);color:#fff;border:2px solid rgba(255,255,255,0.4)}
-
-/* LEADERBOARD */
-.lb-wrap{max-width:500px;margin:0 auto;padding:1.5rem 1rem}
-.lb-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem}
-.lb-header h2{font-size:1.4rem;font-weight:800}
-.lb-clear{background:none;border:2px solid rgba(255,255,255,0.3);color:rgba(255,255,255,0.7);font-size:.8rem;cursor:pointer;border-radius:20px;padding:4px 12px}
-.lb-loading{text-align:center;color:rgba(255,255,255,0.6);padding:2rem 0;font-size:.95rem}
-.lb-empty{text-align:center;color:rgba(255,255,255,0.6);padding:2rem 0;font-size:.95rem}
-
-.lb-table{width:100%;border-collapse:collapse}
-.lb-table th{text-align:left;font-size:.72rem;color:rgba(255,255,255,0.6);text-transform:uppercase;padding:6px 10px;border-bottom:1px solid rgba(255,255,255,0.2);letter-spacing:.5px}
-.lb-table td{padding:12px 10px;border-bottom:1px solid rgba(255,255,255,0.1);vertical-align:middle}
-.lb-rank{font-size:1.3rem;width:44px}
-.lb-name{font-weight:800;font-size:.95rem}
-.lb-sub{font-size:.72rem;color:rgba(255,255,255,0.55);margin-top:2px}
-.lb-score{text-align:right;font-weight:800;font-size:1.1rem;color:#fff}
-.lb-pct{text-align:right;font-size:.8rem;color:rgba(255,255,255,0.6)}
-.lb-bar-wrap{width:80px;background:rgba(0,0,0,0.2);border-radius:4px;height:6px;margin-top:5px;margin-left:auto}
-.lb-bar-fill{height:6px;border-radius:4px}
-
-.lb-back{
-  margin-top:1.5rem;background:rgba(255,255,255,0.15);
-  border:2px solid rgba(255,255,255,0.3);color:#fff;
-  font-size:.9rem;font-weight:700;padding:.75rem 2rem;
-  border-radius:30px;cursor:pointer;width:100%;
-  transition:background .15s;
-}
-.lb-back:hover{background:rgba(255,255,255,0.25)}
-
-.sync-dot{width:8px;height:8px;border-radius:50%;background:#99cc00;display:inline-block;margin-left:6px;animation:pulse 2s infinite;vertical-align:middle}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+/* PLAYER */
+.player .opts{grid-template-columns:1fr;gap:12px}
+.player .opt{min-height:78px;cursor:pointer}
+.player .opt:active:not(:disabled){transform:scale(.97)}
+.pbar{height:10px;background:var(--shade);border-radius:6px;overflow:hidden;margin:.5rem 0 1rem}
+.pbar i{display:block;height:100%;background:#fff;border-radius:6px;width:100%}
+.ptop{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:.9rem;margin-bottom:.25rem}
+.result{padding:2rem 1rem;border-radius:24px;margin:1rem 0;border:2px solid rgba(255,255,255,.4)}
+.result.ok{background:rgba(46,204,113,.45)}
+.result.ko{background:rgba(231,76,60,.4)}
+.result.none{background:var(--glass)}
+.result .em{font-size:3.5rem}
+.result .t{font-size:1.6rem;font-weight:900;margin:.25rem 0}
+.result .p{font-size:1.1rem;font-weight:700}
+.stat{display:flex;justify-content:space-around;gap:1rem}
+.stat div{flex:1}
+.stat b{display:block;font-size:1.8rem;font-weight:900}
+.stat span{font-size:.8rem;opacity:.8;text-transform:uppercase;letter-spacing:.5px}
+.spinner{width:46px;height:46px;border:5px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin 1s linear infinite;margin:1.25rem auto}
+@keyframes spin{to{transform:rotate(360deg)}}
+.vol{display:flex;align-items:center;gap:.4rem}
+.vol input{width:90px;accent-color:#fff}
+footer{text-align:center;font-size:.75rem;opacity:.65;padding:0 1rem 1.25rem}
+footer a{color:#fff}
+.toast{position:fixed;left:50%;bottom:1.25rem;transform:translateX(-50%);background:rgba(0,0,0,.75);padding:.7rem 1.2rem;border-radius:12px;font-weight:700;font-size:.9rem;z-index:10;max-width:calc(100% - 2rem);text-align:center}
 </style>
 </head>
 <body>
 
 <header>
-  <div class="logo">
-    <div class="logo-title">🎵 Blind<span>Test</span></div>
+  <div class="logo">🎵 Blind<span>Test</span></div>
+  <div class="hdr-right">
+    <div class="vol hidden" id="vol-box" title="Volume">🔊<input type="range" id="vol" min="0" max="1" step="0.05" value="0.9"></div>
+    <span id="hdr-code" class="hidden">Code <span class="code-pill" id="hdr-code-v"></span></span>
+    <span id="hdr-me" class="hidden"></span>
   </div>
 </header>
-<div class="prog-wrap"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
 
-<!-- START -->
-<div id="s-start" class="screen active">
-  <div class="start-wrap">
-    <span class="hero-icon">🎵</span>
-    <h1>Blind Test <span class="acc">50 Extraits</span></h1>
-    <p class="sub">Écoute l'extrait sur l'écran principal,<br>choisis ta réponse en <b>12 secondes</b> !</p>
-    <div class="card" style="margin-bottom:1.25rem">
-      <div class="name-row" style="margin-bottom:.85rem">
-        <label>Ton prénom ou nom d'équipe :</label>
-        <input type="text" id="player-name" placeholder="Ex : Julie, Les Mélomanes…" maxlength="24">
+<div id="boot-err" class="wrap hidden"><div class="err" id="boot-err-msg"></div></div>
+
+<!-- ACCUEIL -->
+<section id="s-home" class="screen">
+  <div class="wrap">
+    <span class="hero">🎧</span>
+    <h1>Blind <span class="acc">Test</span></h1>
+    <p class="sub">Films, dessins animés, séries et chansons.<br>La musique passe sur l'écran principal, chacun répond sur son téléphone !</p>
+    <div class="stack">
+      <button class="choice-big" onclick="goJoin()"><span class="ic">📱</span><span><b>Rejoindre une partie</b><small>J'ai un code à 4 chiffres</small></span></button>
+      <button class="choice-big" onclick="goSetup()"><span class="ic">📺</span><span><b>Animer une partie</b><small>Sur la télé ou l'ordinateur qui diffuse le son</small></span></button>
+    </div>
+  </div>
+</section>
+
+<!-- HÔTE : RÉGLAGES -->
+<section id="s-setup" class="screen">
+  <div class="wrap">
+    <h2>📺 Nouvelle partie</h2>
+    <div id="resume-box" class="hidden" style="margin-bottom:1rem">
+      <button class="btn btn-ghost btn-block" id="resume-btn" onclick="resumeGame()"></button>
+    </div>
+    <div class="card" style="text-align:left">
+      <label class="lbl">Thèmes (un ou plusieurs)</label>
+      <div class="themes" id="themes"></div>
+      <div class="row2">
+        <div class="field"><label class="lbl">Nombre d'extraits</label>
+          <select class="inp" id="cfg-n"><option>10</option><option>15</option><option selected>20</option><option>30</option><option>40</option><option>60</option><option>80</option><option value="999">Tous</option></select></div>
+        <div class="field"><label class="lbl">Temps pour répondre</label>
+          <select class="inp" id="cfg-d"><option value="10">10 s</option><option value="15">15 s</option><option value="20" selected>20 s</option><option value="25">25 s</option></select></div>
       </div>
-      <div class="nb-row" style="margin-bottom:0">
-        <label>Extraits :</label>
-        <select id="nb-sel">
-          <option value="10">10</option>
-          <option value="20">20</option>
-          <option value="30">30</option>
-          <option value="50" selected>50 (tous)</option>
-        </select>
+      <div class="field" style="margin-top:.25rem"><label class="lbl">Tu joues aussi sur cet écran ? Ton prénom (facultatif)</label>
+        <input class="inp" id="cfg-me" maxlength="20" placeholder="Laisse vide si seuls les téléphones jouent"></div>
+      <p class="muted">Bonne réponse : de 500 à 1000 points selon la rapidité.</p>
+    </div>
+    <div id="setup-err" class="err hidden" style="margin-top:1rem"></div>
+    <div class="stack" style="margin-top:1.25rem">
+      <button class="btn btn-main btn-block" id="create-btn" onclick="createRoom()">Ouvrir la salle →</button>
+      <button class="btn btn-ghost btn-block btn-sm" onclick="goHome()">← Retour</button>
+    </div>
+  </div>
+</section>
+
+<!-- HÔTE : SALLE D'ATTENTE -->
+<section id="s-lobby" class="screen">
+  <div class="wrap-wide">
+    <div class="lobby">
+      <div class="card join-box">
+        <div class="muted" style="font-weight:700">Scanne ou va sur</div>
+        <div class="join-url" id="join-url"></div>
+        <div id="qr"></div>
+        <div class="muted" style="font-weight:700;margin-top:.5rem">Code de la partie</div>
+        <div class="big-code" id="big-code"></div>
+      </div>
+      <div>
+        <h2 id="lobby-title">En attente des joueurs…</h2>
+        <div class="plist" id="plist"></div>
+        <p class="muted" style="margin-top:1rem">Touche un nom pour retirer ce joueur.</p>
+        <div class="lobby-actions">
+          <button class="btn btn-main" id="start-btn" onclick="startGame()" disabled>🚀 Lancer la partie</button>
+          <button class="btn btn-ghost" onclick="testSound()">🔊 Tester le son</button>
+          <button class="btn btn-ghost btn-sm" onclick="goSetup()">⚙️ Réglages</button>
+        </div>
+        <p class="muted" id="lobby-info" style="margin-top:1rem"></p>
       </div>
     </div>
-    <button class="start-btn" onclick="startGame()">▶ Commencer</button>
-    <br><br>
-    <button class="lb-link" onclick="openLB()">🏆 Voir le classement</button>
   </div>
-</div>
+</section>
 
-<!-- GAME -->
-<div id="s-game" class="screen">
-  <div class="game-wrap">
-    <div class="topline">
-      <span class="qnum" id="q-num">Extrait 1 / 50</span>
-      <span class="player-tag" id="player-tag"></span>
+<!-- HÔTE : QUESTION -->
+<section id="s-hq" class="screen host">
+  <div class="wrap-wide">
+    <div class="qhead">
+      <span class="qtag" id="hq-num"></span>
+      <span class="qtag" id="hq-theme"></span>
     </div>
-    <div class="reflect-banner" id="reflect-banner">🎧 Écoute bien... à toi de jouer !</div>
-    <div class="timer-box">
-      <div class="timer-circle" id="timer-circle">12</div>
+    <div class="qmid">
+      <div class="eq" id="eq"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="ring" id="ring">
+        <svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="44" fill="none" stroke-width="8"/>
+          <circle class="fg" id="ring-fg" cx="50" cy="50" r="44" fill="none" stroke-width="8" stroke-linecap="round" stroke-dasharray="276.46" stroke-dashoffset="0"/></svg>
+        <div class="ring-num" id="ring-num"></div>
+      </div>
+      <div class="answered" id="hq-count"></div>
     </div>
-    <div class="ans-grid" id="ans-grid"></div>
-    <div class="fb-bar" id="fb-bar"></div>
-    <button class="nxt-btn" id="nxt-btn" onclick="nextQ()">Extrait suivant →</button>
-  </div>
-</div>
-
-<!-- END -->
-<div id="s-end" class="screen">
-  <div class="end-wrap">
-    <span class="hero-icon">🏆</span>
-    <h1 id="end-title">Résultat final</h1>
-    <div class="big-score" id="end-score"></div>
-    <div class="rank-txt" id="end-rank"></div>
-    <div class="btn-row">
-      <button class="end-btn primary" onclick="openLB()">📊 Voir le classement</button>
-      <button class="end-btn secondary" onclick="restart()">↺ Rejouer</button>
+    <div class="opts" id="hq-opts"></div>
+    <div class="next-row" style="justify-content:flex-end">
+      <button class="btn btn-ghost btn-sm" onclick="revealNow()">⏭ Révéler maintenant</button>
     </div>
   </div>
-</div>
+</section>
 
-<!-- LEADERBOARD -->
-<div id="s-lb" class="screen">
-  <div class="lb-wrap">
-    <div class="lb-header">
-      <h2>🏆 Classement <span class="sync-dot"></span></h2>
-      <button class="lb-clear" onclick="clearLB()">Effacer</button>
+<!-- HÔTE : RÉPONSE -->
+<section id="s-hr" class="screen host">
+  <div class="wrap-wide">
+    <div class="qhead"><span class="qtag" id="hr-num"></span><span class="qtag" id="hr-theme"></span></div>
+    <div class="reveal">
+      <div>
+        <div class="card ans-card">
+          <img id="hr-cover" alt="">
+          <div><div class="k">C'était…</div><div class="big" id="hr-answer"></div><div class="src" id="hr-src"></div></div>
+        </div>
+        <div class="opts" id="hr-opts"></div>
+      </div>
+      <div class="card">
+        <h2 style="margin-bottom:.5rem">🏆 Classement</h2>
+        <ol class="lb" id="hr-lb"></ol>
+        <div class="next-row">
+          <button class="btn btn-main btn-block" id="next-btn" onclick="nextQuestion()"></button>
+        </div>
+      </div>
     </div>
-    <div id="lb-content"><div class="lb-loading">Chargement…</div></div>
-    <button class="lb-back" onclick="show('s-start')">← Retour</button>
   </div>
-</div>
+</section>
 
+<!-- HÔTE : FIN -->
+<section id="s-hend" class="screen">
+  <div class="wrap-wide" style="text-align:center">
+    <h1>🏆 Le podium</h1>
+    <div class="podium" id="podium"></div>
+    <div class="card" style="max-width:560px;margin:0 auto;text-align:left"><ol class="lb" id="end-lb"></ol></div>
+    <div class="next-row" style="justify-content:center;margin-top:1.5rem">
+      <button class="btn btn-main" onclick="replaySamePlayers()">↺ Rejouer avec les mêmes joueurs</button>
+      <button class="btn btn-ghost" onclick="closeRoom()">Terminer</button>
+    </div>
+  </div>
+</section>
+
+<!-- JOUEUR : REJOINDRE -->
+<section id="s-join" class="screen">
+  <div class="wrap">
+    <span class="hero">📱</span>
+    <h2>Rejoindre la partie</h2>
+    <div class="card">
+      <div class="field"><label class="lbl">Code affiché à l'écran</label>
+        <input class="inp code-inp" id="j-code" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="····"></div>
+      <div class="field" style="margin-bottom:0"><label class="lbl">Ton prénom ou nom d'équipe</label>
+        <input class="inp" id="j-name" maxlength="20" autocomplete="nickname" placeholder="Ex : Julie, Les Mélomanes…"></div>
+    </div>
+    <div id="join-err" class="err hidden" style="margin-top:1rem"></div>
+    <div class="stack" style="margin-top:1.25rem">
+      <button class="btn btn-main btn-block" id="join-btn" onclick="joinRoom()">C'est parti !</button>
+      <button class="btn btn-ghost btn-block btn-sm" onclick="goHome()">← Retour</button>
+    </div>
+  </div>
+</section>
+
+<!-- JOUEUR : JEU (un seul écran, contenu changeant) -->
+<section id="s-play" class="screen player">
+  <div class="wrap" id="play-body"></div>
+</section>
+
+<footer id="footer">Extraits musicaux fournis par <a href="https://www.deezer.com" target="_blank" rel="noopener">Deezer</a></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { getDatabase, ref, push, onValue, remove, query, orderByChild } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { getDatabase, ref, set, update, get, onValue, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyAvTLj2V2lW-c9XDyMepLyPNvsIYvFocbI",
@@ -302,178 +374,695 @@ const firebaseConfig = {
   messagingSenderId: "234731844824",
   appId: "1:234731844824:web:9a554a3baca6563d2853ad"
 };
-
 const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
 const db = getDatabase(app);
-const scoresRef = ref(db, 'scores');
 
-const SONGS=[
-  {a:"Francis Cabrel - Je l\'aime à mourir", b:"Jean-Jacques Goldman - Quand la musique est bonne", c:"Julien Clerc - Femmes je vous aime", d:"Patrick Bruel - Place des grands hommes"},
-  {a:"Sexion d\'Assaut - Ma Direction", b:"Black M - Sur ma route", c:"Gims - Bella", d:"Soprano - Cosmo"},
-  {a:"Angèle - Balance ton quoi", b:"Clara Luciani - La Grenade", c:"Louane - Avenir", d:"Zaz - Je veux"},
-  {a:"Johnny Hallyday - Allumer le feu", b:"Florent Pagny - Savoir aimer", c:"Eddy Mitchell - Couleur menthe à l\'eau", d:"Michel Sardou - Les Lacs du Connemara"},
-  {a:"Rihanna - Diamonds", b:"Beyoncé - Halo", c:"Katy Perry - Firework", d:"Shakira - Waka Waka"},
-  {a:"Naps - La Kiffance", b:"Jul - Tchikita", c:"Gazo - Die", d:"Soolking - Suavemente"},
-  {a:"Thierry Hazard - Le Jerk", b:"Début de Soirée - Nuit de folie", c:"Images - Les Démons de minuit", d:"Partenaire Particulier - Partenaire Particulier"},
-  {a:"Black Eyed Peas - I Gotta Feeling", b:"LMFAO - Party Rock Anthem", c:"Maroon 5 - Moves Like Jagger", d:"OneRepublic - Counting Stars"},
-  {a:"Luis Fonsi ft Daddy Yankee - Despacito", b:"Enrique Iglesias - Bailando", c:"Maluma - Felices los 4", d:"J Balvin - Mi Gente"},
-  {a:"Lucenzo ft Don Omar - Danza Kuduro", b:"Daddy Yankee - Limbo", c:"Pitbull - Hotel Room Service", d:"Wisin & Yandel - Rakata"},
-  {a:"ABBA - Gimme! Gimme! Gimme!", b:"Boney M - Rasputin", c:"Bee Gees - Stayin\' Alive", d:"Village People - YMCA"},
-  {a:"James Arthur - Impossible", b:"Lewis Capaldi - Someone You Loved", c:"Ed Sheeran - Perfect", d:"Tom Walker - Leave a Light On"},
-  {a:"A-ha - Take On Me", b:"Alphaville - Forever Young", c:"Duran Duran - The Reflex", d:"Tears for Fears - Everybody Wants to Rule the World"},
-  {a:"Harry Styles - As It Was", b:"Shawn Mendes - Treat You Better", c:"Justin Bieber - Love Yourself", d:"Charlie Puth - Attention"},
-  {a:"Manau - La Tribu de Dana", b:"IAM - Je danse le Mia", c:"MC Solaar - Caroline", d:"NTM - Ma Benz"},
-  {a:"Indila - SOS", b:"Vitaa - À fleur de toi", c:"Zaho - C\'est chelou", d:"Chimène Badi - Entre nous"},
-  {a:"Début de Soirée - Nuit de folie", b:"Images - Les Démons de minuit", c:"Gold - Plus près des étoiles", d:"Les Forbans - Chante"},
-  {a:"Wham! - Wake Me Up Before You Go-Go", b:"Culture Club - Karma Chameleon", c:"Bananarama - Venus", d:"Modern Talking - You\'re My Heart, You\'re My Soul"},
-  {a:"The Weeknd - Blinding Lights", b:"Dua Lipa - Don\'t Start Now", c:"Post Malone - Circles", d:"Imagine Dragons - Believer"},
-  {a:"Nicki Minaj - Starships", b:"Cardi B - Bodak Yellow", c:"Doja Cat - Say So", d:"Megan Thee Stallion - Savage"},
-  {a:"Louise Attaque - J\'t\'emmène au vent", b:"Noir Désir - Le vent nous portera", c:"Téléphone - Cendrillon", d:"Tryo - Désolé pour hier soir"},
-  {a:"Kalash ft Damso - Mwaka Moon", b:"Ninho - Lettre à une femme", c:"Gims - Sapés comme jamais", d:"SCH - Otto"},
-  {a:"Michael Jackson - Beat It", b:"Prince - Purple Rain", c:"Lionel Richie - All Night Long", d:"Stevie Wonder - Superstition"},
-  {a:"Daft Punk ft Pharrell Williams - Get Lucky", b:"David Guetta ft Sia - Titanium", c:"Justice - D.A.N.C.E.", d:"Calvin Harris - Summer"},
-  {a:"Christina Perri - Human", b:"Birdy - Skinny Love", c:"Adele - Someone Like You", d:"Dido - White Flag"},
-  {a:"Michel Sardou - Les Lacs du Connemara", b:"Serge Lama - Je suis malade", c:"Joe Dassin - L\'Été indien", d:"Hervé Vilard - Capri c\'est fini"},
-  {a:"The Weeknd - The Hills", b:"Drake - God\'s Plan", c:"Travis Scott - Goosebumps", d:"Post Malone - Rockstar"},
-  {a:"Francis Cabrel - La Corrida", b:"Alain Souchon - Foule sentimentale", c:"Maxime Le Forestier - Mon frère", d:"Jean Ferrat - La Montagne"},
-  {a:"Eminem - Lose Yourself", b:"50 Cent - In Da Club", c:"Dr Dre - Still D.R.E.", d:"Snoop Dogg - Drop It Like It\'s Hot"},
-  {a:"The Chainsmokers & Coldplay - Something Just Like This", b:"Imagine Dragons - Thunder", c:"OneRepublic - Counting Stars", d:"Maroon 5 - Sugar"},
-  {a:"Julie Pietri - Ève lève-toi", b:"Jeanne Mas - En rouge et noir", c:"Lio - Banana Split", d:"Desireless - Voyage Voyage"},
-  {a:"Bruno Mars - Locked Out of Heaven", b:"Justin Timberlake - Can\'t Stop the Feeling", c:"Jason Derulo - Want To Want Me", d:"Usher - Yeah!"},
-  {a:"Ariana Grande - One Last Time", b:"Selena Gomez - Lose You To Love Me", c:"Demi Lovato - Sorry Not Sorry", d:"Camila Cabello - Havana"},
-  {a:"Rick Astley - Never Gonna Give You Up", b:"George Michael - Faith", c:"Elton John - I\'m Still Standing", d:"Phil Collins - In the Air Tonight"},
-  {a:"Jean-Jacques Goldman - Envole-moi", b:"Daniel Balavoine - L\'Aziza", c:"Francis Cabrel - Petite Marie", d:"Florent Pagny - Et un jour une femme"},
-  {a:"Taylor Swift - Shake It Off", b:"Olivia Rodrigo - Drivers License", c:"Sabrina Carpenter - Espresso", d:"Katy Perry - Roar"},
-  {a:"Alan Walker - Faded", b:"Avicii - Wake Me Up", c:"Martin Garrix - Animals", d:"Kygo - Firestone"},
-  {a:"Whitney Houston - I Will Always Love You", b:"Mariah Carey - Hero", c:"Céline Dion - Pour que tu m\'aimes encore", d:"Toni Braxton - Un-Break My Heart"},
-  {a:"OneRepublic - Counting Stars", b:"Imagine Dragons - Demons", c:"The Script - Hall of Fame", d:"Maroon 5 - Payphone"},
-  {a:"Soprano - Roule", b:"Black M - Je suis chez moi", c:"Kendji Girac - Andalouse", d:"Claudio Capéo - Un homme debout"},
-  {a:"Gilbert Montagné - Les Sunlights des Tropiques", b:"Patrick Hernandez - Born to Be Alive", c:"François Feldman - Joue pas", d:"Jean-Luc Lahaye - Femme que j\'aime"},
-  {a:"Vianney - Je m\'en vais", b:"Claudio Capéo - Riche", c:"Amir - J\'ai cherché", d:"Kendji Girac - Color Gitano"},
-  {a:"Queen - The Show Must Go On", b:"Scorpions - Wind of Change", c:"Bon Jovi - It\'s My Life", d:"Aerosmith - I Don\'t Want to Miss a Thing"},
-  {a:"Pitbull ft Ke$ha - Timber", b:"Flo Rida - Whistle", c:"LMFAO - Sexy and I Know It", d:"Jason Derulo - Talk Dirty"},
-  {a:"Les Forbans - Chante", b:"Début de Soirée - Nuit de folie", c:"Images - Les Démons de minuit", d:"Gold - Plus près des étoiles"},
-  {a:"Sia - Unstoppable", b:"Pink - Just Give Me a Reason", c:"Ava Max - Kings & Queens", d:"Ellie Goulding - Love Me Like You Do"},
-  {a:"Orelsan - L\'Odeur de l\'essence", b:"Bigflo & Oli - Dommage", c:"Nekfeu - On verra", d:"Vald - Désaccordé"},
-  {a:"ABBA - Dancing Queen", b:"Boney M - Daddy Cool", c:"Bee Gees - Night Fever", d:"Village People - Macho Man"},
-  {a:"XXXTentacion - Sad!", b:"Juice WRLD - Lucid Dreams", c:"Lil Peep - Star Shopping", d:"Trippie Redd - Love Scars"},
-  {a:"Petit Biscuit - Sunset Lover", b:"Kygo - Stole the Show", c:"Feder - Goodbye", d:"Kungs - This Girl"}
+/* ====== EXTRAITS : [thème, réponse affichée, identifiant Deezer] ====== */
+const TRACKS=[
+ ["dessins","Le Roi Lion",709964492,"« Hakuna Matata » · Jamel Debbouze"],
+ ["dessins","La Reine des Neiges",72427143,"« Libérée, délivrée » · Anaïs Delva"],
+ ["dessins","Aladdin",4588779,"« Ce rêve bleu » · Karine Costa & Paolo Domingo"],
+ ["dessins","La Petite Sirène",4588774,"« Sous l'océan » · Henri Salvador"],
+ ["dessins","Le Livre de la jungle",76278131,"« Il en faut peu pour être heureux »"],
+ ["dessins","La Belle et la Bête",84363769,"« Gaston »"],
+ ["dessins","Vaiana",136864432,"« Le bleu lumière » · Cerise Calixte"],
+ ["dessins","Encanto",1550795112,"« Ne parlons pas de Bruno »"],
+ ["dessins","Toy Story",6493927,"« Je suis ton ami » · CharlElie Couture"],
+ ["dessins","Mulan",85268734,"« Comme un homme » · Patrick Fiori"],
+ ["dessins","Hercule",3118334,"« De zéro en héros »"],
+ ["dessins","Les Aristochats",4588793,"« Tout le monde veut devenir un cat »"],
+ ["dessins","Pocahontas",72787774,"« L'air du vent » · Jenifer"],
+ ["dessins","Tarzan",561875132,"« You'll Be in My Heart » · Phil Collins"],
+ ["dessins","Coco",430264202,"« Ne m'oublie pas »"],
+ ["dessins","Shrek",917717,"« All Star » · Smash Mouth"],
+ ["dessins","Lilo & Stitch",3118019,"« Hawaiian Roller Coaster Ride »"],
+ ["dessins","La Reine des Neiges 2",804009232,"« Dans un autre monde » · Charlotte Hervieux"],
+ ["dessins","Cendrillon",1903982247,"« Bibbidi-Bobbidi-Boo »"],
+ ["dessins","Blanche-Neige et les Sept Nains",578513132,"« Sifflez en travaillant »"],
+ ["dessins","Zootopie",586860862,"« Try Everything » · Shakira"],
+ ["dessins","Ratatouille",3107455,"« Le Festin » · Camille"],
+ ["dessins","Mary Poppins",598063722,"« Supercalifragilisticexpialidocious »"],
+ ["dessins","Raiponce",595453762,"« Où est la vraie vie ? »"],
+ ["dessins","Pokémon",84793863,"Générique · Le Club des Juniors"],
+ ["dessins","Dragon Ball Z",97642090,"Générique · Ariane"],
+ ["dessins","Les Mystérieuses Cités d'or",426623852,"Générique"],
+ ["dessins","Les Indestructibles",24185421,"Musique de Michael Giacchino"],
+ ["films","Titanic",14552280,"« My Heart Will Go On » · Céline Dion"],
+ ["films","Star Wars",493812702,"Musique de John Williams"],
+ ["films","Harry Potter",661779,"Musique de John Williams"],
+ ["films","Jurassic Park",2296192,"Musique de John Williams"],
+ ["films","Pirates des Caraïbes",3117931,"Musique de Klaus Badelt"],
+ ["films","Le Seigneur des anneaux",14628816,"Musique de Howard Shore"],
+ ["films","Indiana Jones",518473892,"Musique de John Williams"],
+ ["films","Retour vers le futur",119871328,"Musique d'Alan Silvestri"],
+ ["films","Rocky",576431,"« Eye of the Tiger » · Survivor"],
+ ["films","Mission: Impossible",876476,"Musique de Lalo Schifrin"],
+ ["films","James Bond",3200573,"« James Bond Theme » · John Barry"],
+ ["films","Les Dents de la mer",93631710,"Musique de John Williams"],
+ ["films","Le Parrain",3040782,"Musique de Nino Rota"],
+ ["films","Gladiator",3055975,"« Now We Are Free » · Hans Zimmer & Lisa Gerrard"],
+ ["films","Inception",6524423,"« Time » · Hans Zimmer"],
+ ["films","Interstellar",1137370842,"Musique de Hans Zimmer"],
+ ["films","SOS Fantômes",969252,"« Ghostbusters » · Ray Parker Jr."],
+ ["films","Top Gun",7675051,"« Danger Zone » · Kenny Loggins"],
+ ["films","Dirty Dancing",93592720,"« (I've Had) The Time of My Life » · Bill Medley & Jennifer Warnes"],
+ ["films","Grease",781563062,"« You're the One That I Want » · John Travolta & Olivia Newton-John"],
+ ["films","Le Fabuleux Destin d'Amélie Poulain",1412033732,"« Comptine d'un autre été » · Yann Tiersen"],
+ ["films","Les Choristes",97916158,"« Vois sur ton chemin »"],
+ ["films","Intouchables",1386411742,"« Fly » · Ludovico Einaudi"],
+ ["films","La La Land",137727927,"« City of Stars » · Ryan Gosling & Emma Stone"],
+ ["films","The Greatest Showman",435175512,"« This Is Me » · Keala Settle"],
+ ["films","Pulp Fiction",3148811,"« Misirlou » · Dick Dale"],
+ ["films","Le Bon, la Brute et le Truand",3089012,"Musique d'Ennio Morricone"],
+ ["films","Avengers",17840804,"Musique d'Alan Silvestri"],
+ ["films","Barbie",2299840635,"« Dance the Night » · Dua Lipa"],
+ ["films","Fast & Furious 7",95813354,"« See You Again » · Wiz Khalifa ft. Charlie Puth"],
+ ["series","Friends",769477,"« I'll Be There for You » · The Rembrandts"],
+ ["series","Game of Thrones",117729426,"Musique de Ramin Djawadi"],
+ ["series","Les Simpson",2786250902,"Musique de Danny Elfman"],
+ ["series","Stranger Things",130871168,"Musique de Kyle Dixon & Michael Stein"],
+ ["series","La Casa de Papel",3220819551,"« Bella Ciao »"],
+ ["series","Dr House",3129748,"« Teardrop » · Massive Attack"],
+ ["series","Desperate Housewives",4242620,"Musique de Danny Elfman"],
+ ["series","Le Prince de Bel-Air",831350,"Générique · Will Smith"],
+ ["series","X-Files",101991809,"Musique de Mark Snow"],
+ ["series","The Big Bang Theory",13805986,"Générique · Barenaked Ladies"],
+ ["series","Peaky Blinders",3782900242,"« Red Right Hand » · Nick Cave & The Bad Seeds"],
+ ["series","The Mandalorian",798742662,"Musique de Ludwig Göransson"],
+ ["series","Dexter",1103540622,"Musique de Rolfe Kent"],
+ ["series","Sherlock",3507554971,"Musique de David Arnold & Michael Price"],
+ ["series","Fort Boyard",3773390,"Musique de Paul Koulak"],
+ ["series","Code Lyoko",617551662,"« Un monde sans danger »"],
+ ["series","Mercredi",2005660777,"Musique de Danny Elfman"],
+ ["series","Breaking Bad",69838319,"Musique de Dave Porter"],
+ ["series","Twin Peaks",7337260,"Musique d'Angelo Badalamenti"],
+ ["series","Les Feux de l'amour",4262365811,"« Nadia's Theme » · Barry De Vorzon"],
+ ["chansons","Francis Cabrel — Je l'aime à mourir",72064735],
+ ["chansons","Sexion d'Assaut — Ma Direction",71844509],
+ ["chansons","Angèle — Balance ton quoi",546875572],
+ ["chansons","Johnny Hallyday — Allumer le feu",921379],
+ ["chansons","Rihanna — Diamonds",60978718],
+ ["chansons","Naps — La Kiffance",1253711502],
+ ["chansons","Thierry Hazard — Le Jerk",552425],
+ ["chansons","Black Eyed Peas — I Gotta Feeling",4619466],
+ ["chansons","Luis Fonsi ft Daddy Yankee — Despacito",623698142],
+ ["chansons","Lucenzo ft Don Omar — Danza Kuduro",1161020382],
+ ["chansons","ABBA — Gimme! Gimme! Gimme!",884041],
+ ["chansons","James Arthur — Impossible",62874022],
+ ["chansons","A-ha — Take On Me",664107],
+ ["chansons","Harry Styles — As It Was",1703487577],
+ ["chansons","Manau — La Tribu de Dana",2150228],
+ ["chansons","Indila — SOS",74427070],
+ ["chansons","Début de Soirée — Nuit de folie",14515358],
+ ["chansons","Wham! — Wake Me Up Before You Go-Go",15194531],
+ ["chansons","The Weeknd — Blinding Lights",908604612],
+ ["chansons","Nicki Minaj — Starships",28852751],
+ ["chansons","Louise Attaque — J't'emmène au vent",983238],
+ ["chansons","Kalash ft Damso — Mwaka Moon",416053412],
+ ["chansons","Michael Jackson — Beat It",555640],
+ ["chansons","Daft Punk ft Pharrell Williams — Get Lucky",66609426],
+ ["chansons","Christina Perri — Human",72544267],
+ ["chansons","Michel Sardou — Les Lacs du Connemara",882920],
+ ["chansons","The Weeknd — The Hills",106506512],
+ ["chansons","Francis Cabrel — La Corrida",72066525],
+ ["chansons","Eminem — Lose Yourself",1109731],
+ ["chansons","Julie Pietri — Ève lève-toi",552422],
+ ["chansons","Bruno Mars — Locked Out of Heaven",62724015],
+ ["chansons","Ariana Grande — One Last Time",83844536],
+ ["chansons","Rick Astley — Never Gonna Give You Up",14408104],
+ ["chansons","Jean-Jacques Goldman — Envole-moi",730187022],
+ ["chansons","Taylor Swift — Shake It Off",89077555],
+ ["chansons","Alan Walker — Faded",140295501],
+ ["chansons","Whitney Houston — I Will Always Love You",7675403],
+ ["chansons","OneRepublic — Counting Stars",78527795],
+ ["chansons","Soprano — Roule",576857922],
+ ["chansons","Gilbert Montagné — Les Sunlights des Tropiques",1142341],
+ ["chansons","Vianney — Je m'en vais",612486382],
+ ["chansons","Queen — The Show Must Go On",4092326741],
+ ["chansons","Pitbull ft Ke$ha — Timber",71403230],
+ ["chansons","Les Forbans — Chante",3155637511],
+ ["chansons","Sia — Unstoppable",117708444],
+ ["chansons","Orelsan — L'Odeur de l'essence",1544258372],
+ ["chansons","ABBA — Dancing Queen",884025],
+ ["chansons","XXXTentacion — Sad!",472992602],
+ ["chansons","Petit Biscuit — Sunset Lover",124262674],
+ ["chansons","Pharrell Williams — Happy",701326562],
+ ["dessins","Les Schtroumpfs",678700642,"« Schtroumpf Lala » · Dorothée"],
+ ["series","Les Experts",540165792,"« Who Are You » · The Who"],
+ ["series","Dallas",16992763,"Musique de Jerrold Immel"]
 ];
 
-const ANSWER_DEFS=[
-  {icon:"𝄞",cls:"a0"},{icon:"♩",cls:"a1"},{icon:"♫",cls:"a2"},{icon:"𝄾",cls:"a3"}
-];
-const MEDALS=['🥇','🥈','🥉','4️⃣','5️⃣','6️⃣','7️⃣','8️⃣','9️⃣','🔟'];
+const THEMES = {
+  dessins:  {label:'Dessins animés', icon:'🧸'},
+  films:    {label:'Films', icon:'🎬'},
+  series:   {label:'Séries & génériques', icon:'📺'},
+  chansons: {label:'Chansons', icon:'🎤'},
+};
+const ICONS = ['▲','◆','●','■'];
+const MEDALS = ['🥇','🥈','🥉'];
 
-let order=[],cur=0,score=0,timerInt=null,answered=false,currentQ=null,playerName='';
+/* ====== OUTILS ====== */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle = a => { const r=[...a]; for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];} return r; };
+const R = (code, p='') => ref(db, `rooms/${code}${p ? '/'+p : ''}`);
+const store = {
+  get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
+  set(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+  del(k){ try { localStorage.removeItem(k); } catch {} },
+};
+function show(id){
+  document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === id));
+  $('footer').classList.toggle('hidden', id === 's-play');
+  window.scrollTo(0,0);
+}
+function toast(msg, ms=3000){
+  const t = document.createElement('div'); t.className='toast'; t.textContent=msg;
+  document.body.appendChild(t); setTimeout(()=>t.remove(), ms);
+}
+function fbError(e){
+  const c = (e && (e.code || e.message)) || '';
+  if (/permission/i.test(c)) return "Firebase refuse l'accès : les règles de la base doivent être mises à jour (voir le fichier LISEZMOI).";
+  if (/operation-not-allowed|admin-restricted/i.test(c)) return "La connexion anonyme n'est pas activée dans Firebase (Authentication → Sign-in method → Anonyme).";
+  if (/network|offline/i.test(c)) return "Pas de connexion Internet.";
+  return 'Erreur : ' + c;
+}
+function optLabel(label){
+  const [a, ...b] = String(label).split(' — ');
+  return b.length ? `<div class="l1">${esc(a)}</div><div class="l2">${esc(b.join(' — '))}</div>` : `<div class="l1">${esc(a)}</div>`;
+}
+function ranking(scores, players){
+  return Object.keys(players || {}).map(id => ({
+    id, name: players[id].name, score: scores?.[id]?.score || 0, last: scores?.[id]?.last || null,
+  })).sort((a,b) => b.score - a.score || a.name.localeCompare(b.name));
+}
+let wakeLock = null;
+async function keepAwake(){
+  try { if ('wakeLock' in navigator && !wakeLock) { wakeLock = await navigator.wakeLock.request('screen'); wakeLock.addEventListener('release', () => wakeLock = null); } } catch {}
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && (H.code || P.code)) keepAwake(); });
 
-window.startGame=function(){
-  const name=document.getElementById('player-name').value.trim();
-  if(!name){document.getElementById('player-name').focus();document.getElementById('player-name').style.borderColor='#fff';return;}
-  playerName=name;
-  const nb=parseInt(document.getElementById('nb-sel').value);
-  order=SONGS.map((_,i)=>i).slice(0,nb);
-  cur=0;score=0;
-  document.getElementById('player-tag').textContent='👤 '+playerName;
-  loadQ();show('s-game');
+/* ====== DEEZER (extraits de 30 s) ====== */
+function jsonp(url){
+  return new Promise((res, rej) => {
+    const cb = 'dz' + Math.random().toString(36).slice(2);
+    const s = document.createElement('script');
+    const clean = () => { clearTimeout(t); delete window[cb]; s.remove(); };
+    const t = setTimeout(() => { clean(); rej(new Error('timeout')); }, 8000);
+    window[cb] = d => { clean(); (d && !d.error) ? res(d) : rej(new Error('deezer')); };
+    s.onerror = () => { clean(); rej(new Error('network')); };
+    s.src = url + (url.includes('?') ? '&' : '?') + 'output=jsonp&callback=' + cb;
+    document.head.appendChild(s);
+  });
+}
+const trackCache = new Map();
+async function trackInfo(k){
+  const c = trackCache.get(k);
+  if (c && Date.now() - c.at < 8*60*1000) return c;   // les liens Deezer expirent au bout de ~15 min
+  const d = await jsonp(`https://api.deezer.com/track/${TRACKS[k][2]}`);
+  if (!d.preview) throw new Error('no preview');
+  const info = { at: Date.now(), preview: d.preview, cover: d.album?.cover_big || d.album?.cover_medium || '',
+    src: `${d.artist?.name || ''} · « ${d.title_short || d.title || ''} »` };
+  trackCache.set(k, info);
+  return info;
+}
+// Deux lecteurs audio, débloqués au premier clic de l'animateur, utilisés à tour de rôle
+const SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
+const decks = [new Audio(), new Audio()];
+let unlocked = false;
+decks.forEach(a => { a.preload = 'auto'; a.crossOrigin = 'anonymous'; });
+function unlockAudio(){
+  if (unlocked) return; unlocked = true;
+  decks.forEach(a => { a.src = SILENT; a.play().then(() => a.pause()).catch(() => {}); });
+}
+$('vol').addEventListener('input', e => decks.forEach(a => a.volume = +e.target.value));
+function stopAudio(){ decks.forEach(a => { a.pause(); }); $('eq').classList.add('paused'); }
+function loadInto(a, url){
+  return new Promise((res, rej) => {
+    const done = ok => { clearTimeout(t); a.removeEventListener('canplaythrough', onOk); a.removeEventListener('error', onErr); ok ? res(a) : rej(new Error('audio')); };
+    const onOk = () => done(true), onErr = () => done(false);
+    const t = setTimeout(() => done(a.readyState >= 3), 10000);
+    a.addEventListener('canplaythrough', onOk); a.addEventListener('error', onErr);
+    a.src = url; a.volume = +$('vol').value; a.load();
+  });
+}
+
+/* =====================================================================
+   ANIMATEUR
+   ===================================================================== */
+const H = { code:null, uid:null, plan:[], spares:{}, i:-1, cfg:null, players:{}, scores:{}, startedAt:0,
+            timer:null, unsubs:[], answers:{}, revealing:false, prepared:new Map(), nAns:0 };
+let selThemes = new Set(Object.keys(THEMES));
+
+function renderThemes(){
+  const counts = {}; TRACKS.forEach(t => counts[t[0]] = (counts[t[0]]||0) + 1);
+  $('themes').innerHTML = Object.entries(THEMES).map(([k,t]) =>
+    `<button class="theme ${selThemes.has(k)?'on':''}" onclick="toggleTheme('${k}')">${t.icon} ${t.label}<span class="n">${counts[k]||0} extraits</span></button>`).join('');
+}
+window.toggleTheme = k => { selThemes.has(k) ? selThemes.delete(k) : selThemes.add(k); renderThemes(); };
+
+window.goSetup = () => {
+  renderThemes();
+  if (!$('cfg-me').value) $('cfg-me').value = store.get('bt_host_me') || '';
+  $('setup-err').classList.add('hidden');
+  $('create-btn').textContent = H.code ? 'Enregistrer et revenir à la salle →' : 'Ouvrir la salle →';
+  const saved = store.get('bt_host');
+  const canResume = !H.code && saved && saved.code && saved.plan && saved.i >= 0;
+  $('resume-box').classList.toggle('hidden', !canResume);
+  if (canResume) $('resume-btn').textContent = `↻ Reprendre la partie ${saved.code} (extrait ${saved.i+1}/${saved.plan.length})`;
+  show('s-setup');
 };
 
-function loadQ(){
-  answered=false;
-  const n=order.length;
-  document.getElementById('prog-fill').style.width=`${cur/n*100}%`;
-  document.getElementById('q-num').textContent=`Extrait ${cur+1} / ${n}`;
-  document.getElementById('reflect-banner').textContent='🎧 Écoute bien... à toi de jouer !';
-  const correctIdx=order[cur];
-  const correctSong=SONGS[correctIdx];
-  // Chaque proposition = "Artiste - Titre" complet, on mélange les 4
-  const allOpts = [
-    {label: correctSong.a, correct: true},
-    {label: correctSong.b, correct: false},
-    {label: correctSong.c, correct: false},
-    {label: correctSong.d, correct: false},
-  ];
-  const shuffled = shuffle(allOpts);
-  const correctPos = shuffled.findIndex(o => o.correct);
-  currentQ = {correctPos};
-  document.getElementById('ans-grid').innerHTML=shuffled.map((opt,i)=>{
-    const def=ANSWER_DEFS[i];
-    const parts = opt.label.split(' - ');
-    const artist = parts[0];
-    const title = parts.slice(1).join(' - ');
-    return `<button class="ans-btn ${def.cls}" onclick="pick(${i},this)">
-      <span class="ans-icon">${def.icon}</span>
-      <div><div class="ans-artist">${artist}</div><div class="ans-title">${title}</div></div>
-    </button>`;
-  }).join('');
-  const fb=document.getElementById('fb-bar');fb.className='fb-bar';fb.textContent='';
-  document.getElementById('nxt-btn').classList.remove('vis');
-  startTimer();
+function buildPlan(themes, n){
+  const pools = {}; themes.forEach(th => pools[th] = shuffle(TRACKS.map((t,k)=>t[0]===th?k:-1).filter(k=>k>=0)));
+  const picked = []; let order = shuffle(themes);
+  while (picked.length < n && order.some(th => pools[th].length)) {
+    for (const th of order) { if (picked.length < n && pools[th].length) picked.push(pools[th].pop()); }
+    order = shuffle(order);
+  }
+  return { plan: shuffle(picked).map(makeQuestion), spares: pools };
+}
+function makeQuestion(k){
+  const th = TRACKS[k][0];
+  const label = TRACKS[k][1];
+  const others = shuffle(TRACKS.map((t,j)=>j).filter(j => j!==k && TRACKS[j][0]===th && TRACKS[j][1]!==label)).slice(0,3);
+  const opts = shuffle([k, ...others]);
+  return { k, opts, c: opts.indexOf(k) };
 }
 
-function startTimer(){
-  let t=12;
-  const circle=document.getElementById('timer-circle');
-  circle.textContent=t;circle.classList.remove('warn');
-  clearInterval(timerInt);
-  timerInt=setInterval(()=>{t--;circle.textContent=t;if(t<=4)circle.classList.add('warn');if(t<=0){clearInterval(timerInt);if(!answered)timeOut();}},1000);
-}
-
-window.pick=function(idx,btn){
-  if(answered)return;answered=true;clearInterval(timerInt);
-  document.querySelectorAll('.ans-btn').forEach(b=>b.disabled=true);
-  btn.classList.add('selected');
-  if(idx===currentQ.correctPos)score++;
-  document.getElementById('reflect-banner').textContent='👀 Regarde l\'écran pour la réponse !';
-  const fb=document.getElementById('fb-bar');fb.className='fb-bar recorded';fb.textContent='✓ Réponse enregistrée !';
-  const nxt=document.getElementById('nxt-btn');nxt.classList.add('vis');
-  nxt.textContent=cur+1<order.length?'Extrait suivant →':'Voir le résultat 🏆';
+window.createRoom = async () => {
+  const err = $('setup-err'); err.classList.add('hidden');
+  if (!selThemes.size) { err.textContent = 'Choisis au moins un thème.'; err.classList.remove('hidden'); return; }
+  unlockAudio();
+  const n = +$('cfg-n').value, dur = +$('cfg-d').value, themes = [...selThemes];
+  const { plan, spares } = buildPlan(themes, n);
+  H.cfg = { themes, n: plan.length, dur }; H.plan = plan; H.spares = spares; H.i = -1; H.g = Date.now();
+  const btn = $('create-btn'); btn.disabled = true;
+  try {
+    if (!H.code) {
+      let code;
+      for (let tries = 0; tries < 15; tries++) {
+        const c = String(1000 + Math.floor(Math.random()*9000));
+        const s = await get(R(c, 'meta'));
+        if (!s.exists()) { code = c; break; }
+      }
+      if (!code) throw new Error('Aucun code libre, réessaie.');
+      await set(R(code, 'meta'), { host: H.uid, created: Date.now() });
+      H.code = code;
+    }
+    const me = $('cfg-me').value.trim().replace(/s+/g, ' ');
+    await update(R(H.code), { state: { phase:'lobby', n: H.cfg.n, g: H.g }, scores: null, answers: null,
+      [`players/${H.uid}`]: me ? { name: me, joined: Date.now() } : null });
+    store.set('bt_host_me', me);
+    saveHost();
+    openLobby();
+  } catch (e) { err.textContent = fbError(e); err.classList.remove('hidden'); }
+  finally { btn.disabled = false; }
 };
 
-function timeOut(){
-  answered=true;
-  document.querySelectorAll('.ans-btn').forEach(b=>b.disabled=true);
-  document.getElementById('reflect-banner').textContent='👀 Regarde l\'écran pour la réponse !';
-  const fb=document.getElementById('fb-bar');fb.className='fb-bar timeout';fb.textContent='⏱️ Temps écoulé !';
-  const nxt=document.getElementById('nxt-btn');nxt.classList.add('vis');
-  nxt.textContent=cur+1<order.length?'Extrait suivant →':'Voir le résultat 🏆';
+function saveHost(){ store.set('bt_host', { code:H.code, plan:H.plan, spares:H.spares, i:H.i, cfg:H.cfg, g:H.g }); }
+
+function listenRoom(){
+  H.unsubs.forEach(u => u()); H.unsubs = [];
+  H.unsubs.push(onValue(R(H.code, 'players'), s => { H.players = s.val() || {}; renderLobby(); updateCount(); }));
+  H.unsubs.push(onValue(R(H.code, 'scores'), s => { H.scores = s.val() || {}; }));
+  $('hdr-code-v').textContent = H.code; $('hdr-code').classList.remove('hidden'); $('vol-box').classList.remove('hidden');
+  keepAwake();
 }
 
-window.nextQ=function(){cur++;if(cur>=order.length)endGame();else loadQ();};
-
-function endGame(){
-  document.getElementById('prog-fill').style.width='100%';
-  document.getElementById('end-title').textContent=`Bravo ${playerName} !`;
-  document.getElementById('end-score').textContent=`${score} / ${order.length}`;
-  const r=score/order.length;
-  document.getElementById('end-rank').textContent=r>=.9?'🥇 Expert musical absolu !':r>=.7?'🥈 Très bonne culture musicale !':r>=.5?'🥉 Pas mal, quelques lacunes !':'🎵 Continue d\'écouter de la musique !';
-  push(scoresRef,{name:playerName,score,total:order.length,pct:Math.round(score/order.length*100),date:new Date().toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})});
-  show('s-end');
+function openLobby(){
+  listenRoom();
+  const url = location.origin + location.pathname + '?r=' + H.code;
+  $('join-url').textContent = url.replace(/^https?:\/\//, '').replace(/\?r=\d+$/, '');
+  $('big-code').textContent = H.code;
+  $('qr').innerHTML = '';
+  try { new QRCode($('qr'), { text: url, width: 200, height: 200, correctLevel: QRCode.CorrectLevel.M }); } catch { $('qr').classList.add('hidden'); }
+  const th = H.cfg.themes.map(t => THEMES[t].icon + ' ' + THEMES[t].label).join(' · ');
+  $('lobby-info').textContent = `${H.cfg.n} extraits · ${H.cfg.dur} s par réponse · ${th}`;
+  renderLobby();
+  show('s-lobby');
+  prepare(0).catch(() => {});
 }
 
-window.openLB=function(){
-  show('s-lb');
-  document.getElementById('lb-content').innerHTML='<div class="lb-loading">Chargement…</div>';
-  onValue(query(scoresRef,orderByChild('pct')),(snapshot)=>{
-    const data=snapshot.val();
-    if(!data){document.getElementById('lb-content').innerHTML='<div class="lb-empty">Aucun score pour le moment.</div>';return;}
-    const entries=Object.entries(data).map(([k,v])=>({key:k,...v})).sort((a,b)=>b.pct-a.pct||b.score-a.score);
-    document.getElementById('lb-content').innerHTML=`<table class="lb-table">
-      <thead><tr><th>#</th><th>Joueur / Équipe</th><th style="text-align:right">Score</th></tr></thead>
-      <tbody>${entries.map((r,i)=>`<tr>
-        <td class="lb-rank">${MEDALS[i]||i+1}</td>
-        <td><div class="lb-name">${esc(r.name)}</div><div class="lb-sub">${r.date} · ${r.total} extraits</div>
-          <div class="lb-bar-wrap"><div class="lb-bar-fill" style="width:${r.pct}%;background:${r.pct>=80?'#99cc00':r.pct>=50?'#ff9933':'#cc0066'}"></div></div></td>
-        <td><div class="lb-score">${r.score}/${r.total}</div><div class="lb-pct">${r.pct}%</div></td>
-      </tr>`).join('')}</tbody></table>`;
-  },{onlyOnce:true});
+function renderLobby(){
+  const ids = Object.keys(H.players).sort((a,b) => (H.players[a].joined||0) - (H.players[b].joined||0));
+  $('plist').innerHTML = ids.map(id => `<button class="pchip" onclick="kick('${id}')">${id === H.uid ? '📺 ' : ''}${esc(H.players[id].name)}</button>`).join('')
+    || '<span class="muted">Personne pour l\'instant… Les joueurs scannent le QR code ou tapent le code sur leur téléphone.</span>';
+  $('lobby-title').textContent = ids.length ? `${ids.length} joueur${ids.length>1?'s':''} connecté${ids.length>1?'s':''} 🎉` : 'En attente des joueurs…';
+  $('start-btn').disabled = !ids.length;
+}
+window.kick = async id => {
+  const p = H.players[id]; if (!p || !confirm(`Retirer ${p.name} de la partie ?`)) return;
+  try { await update(R(H.code), { [`players/${id}`]: null, [`scores/${id}`]: null }); } catch (e) { toast(fbError(e)); }
 };
 
-window.clearLB=function(){if(confirm('Effacer tout le classement ?')){remove(scoresRef);document.getElementById('lb-content').innerHTML='<div class="lb-empty">Classement effacé.</div>';}};
-function esc(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML;}
-function shuffle(a){let r=[...a];for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];}return r;}
-window.show=function(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');};
-window.restart=function(){document.getElementById('player-name').value='';show('s-start');};
+window.testSound = async () => {
+  unlockAudio();
+  try { const a = await prepare(H.i + 1 < H.plan.length ? H.i + 1 : 0); a.currentTime = 0; a.play(); setTimeout(() => a.pause(), 3000); toast('🔊 Tu devrais entendre la musique pendant 3 secondes'); }
+  catch { toast('Impossible de charger un extrait Deezer. Vérifie la connexion Internet.'); }
+};
+
+// Charge l'extrait n°i (remplace le morceau par un autre du même thème si Deezer ne le fournit pas)
+function prepare(i){
+  if (i >= H.plan.length) return Promise.reject(new Error('end'));
+  if (H.prepared.has(i)) return H.prepared.get(i);
+  const p = (async () => {
+    for (let attempt = 0; attempt < 4; attempt++) {
+      const q = H.plan[i];
+      try {
+        const info = await trackInfo(q.k);
+        const deck = decks[i % 2];
+        await loadInto(deck, info.preview);
+        q.info = info; q.deck = deck;
+        return deck;
+      } catch (e) {
+        const th = TRACKS[q.k][0], pool = H.spares[th] || [];
+        if (!pool.length) throw e;
+        H.plan[i] = makeQuestion(pool.pop()); saveHost();
+      }
+    }
+    throw new Error('audio');
+  })();
+  H.prepared.set(i, p);
+  p.catch(() => H.prepared.delete(i));
+  return p;
+}
+
+window.startGame = () => { unlockAudio(); H.i = -1; nextQuestion(); };
+
+window.nextQuestion = async () => {
+  stopAudio(); clearInterval(H.timer);
+  const i = H.i + 1;
+  if (i >= H.plan.length) return endGame();
+  $('next-btn').disabled = true;
+  let deck;
+  try { deck = await prepare(i); }
+  catch { $('next-btn').disabled = false; toast("L'extrait n'a pas pu être chargé. Vérifie la connexion et réessaie."); return; }
+  H.i = i; H.revealing = false; H.answers = {}; H.nAns = 0; saveHost();
+  H.prepared.delete(i);
+  const q = H.plan[i];
+  try {
+    await set(R(H.code, 'state'), { phase:'question', g:H.g, i, n:H.plan.length, dur:H.cfg.dur, th:TRACKS[q.k][0],
+      opts: q.opts.map(k => TRACKS[k][1]), startAt: serverTimestamp() });
+  } catch (e) { $('next-btn').disabled = false; toast(fbError(e)); return; }
+  $('next-btn').disabled = false;
+  renderHostQuestion(q);
+  deck.currentTime = 0; deck.play().catch(() => toast('Clique sur « Tester le son » si la musique ne démarre pas.'));
+  $('eq').classList.remove('paused');
+  H.startedAt = performance.now();
+  H.timer = setInterval(tickHost, 100); tickHost();
+  if (H.unsubAns) H.unsubAns();
+  H.unsubAns = onValue(R(H.code, `answers/${i}`), s => { H.answers = s.val() || {}; updateCount(); });
+  // prépare le suivant pendant que celui-ci joue
+  setTimeout(() => prepare(i + 1).catch(() => {}), 1500);
+};
+
+function renderHostQuestion(q){
+  const th = THEMES[TRACKS[q.k][0]];
+  $('hq-num').textContent = `Extrait ${H.i+1} / ${H.plan.length}`;
+  $('hq-theme').textContent = `${th.icon} ${th.label}`;
+  const iPlay = !!H.players[H.uid];
+  H.myAns = undefined;
+  $('hq-opts').innerHTML = q.opts.map((k,j) => iPlay
+    ? `<button class="opt o${j} clickable" onclick="hostAnswer(${j})"><span class="ic">${ICONS[j]}</span><div>${optLabel(TRACKS[k][1])}</div></button>`
+    : `<div class="opt o${j}"><span class="ic">${ICONS[j]}</span><div>${optLabel(TRACKS[k][1])}</div></div>`).join('');
+  updateCount();
+  show('s-hq');
+}
+window.hostAnswer = async j => {
+  if (H.myAns !== undefined || H.revealing || H.i < 0) return;
+  H.myAns = j;
+  document.querySelectorAll('#hq-opts .opt').forEach((b, k) => { b.disabled = true; b.classList.add(k === j ? 'sel' : 'dim'); });
+  try { await set(R(H.code, `answers/${H.i}/${H.uid}`), { c: j, at: serverTimestamp() }); }
+  catch (e) { toast(fbError(e)); }
+};
+function updateCount(){
+  if (H.i < 0) return;
+  const total = Object.keys(H.players).length;
+  H.nAns = Object.keys(H.answers).filter(id => H.players[id]).length;
+  $('hq-count').innerHTML = `${H.nAns} / ${total}<small>ont répondu</small>`;
+  if (!H.revealing && total && H.nAns >= total && $('s-hq').classList.contains('active')) { const i = H.i; setTimeout(() => { if (H.i === i) revealNow(); }, 700); }
+}
+function tickHost(){
+  const dur = H.cfg.dur, el = (performance.now() - H.startedAt) / 1000, left = Math.max(0, dur - el);
+  $('ring-num').textContent = Math.ceil(left);
+  $('ring-fg').style.strokeDashoffset = String(276.46 * (1 - left / dur));
+  $('ring').classList.toggle('warn', left <= 5);
+  if (left <= 0) revealNow();
+}
+
+window.revealNow = async () => {
+  if (H.revealing || H.i < 0) return; H.revealing = true;
+  clearInterval(H.timer);
+  if (H.unsubAns) { H.unsubAns(); H.unsubAns = null; }
+  const i = H.i, q = H.plan[i], durMs = H.cfg.dur * 1000;
+  let answers = {}, startAt = 0;
+  try {
+    const [a, st] = await Promise.all([get(R(H.code, `answers/${i}`)), get(R(H.code, 'state/startAt'))]);
+    answers = a.val() || {}; startAt = st.val() || 0;
+  } catch (e) { toast(fbError(e)); }
+  const counts = [0,0,0,0], upd = {};
+  for (const id of Object.keys(H.players)) {
+    const a = answers[id], prev = H.scores[id]?.score || 0;
+    let pts = 0, ok = false;
+    if (a && a.c >= 0 && a.c < 4) {
+      counts[a.c]++;
+      if (a.c === q.c) {
+        ok = true;
+        const el = Math.min(1, Math.max(0, ((a.at || startAt) - startAt) / durMs));
+        pts = Math.round(1000 - 500 * el);
+      }
+    }
+    upd[`scores/${id}`] = { score: prev + pts, last: { i, pts, ok, c: a ? a.c : -1 } };
+  }
+  upd.state = { phase:'reveal', g:H.g, i, n:H.plan.length, th:TRACKS[q.k][0], opts:q.opts.map(k => TRACKS[k][1]), correct:q.c, answer:TRACKS[q.k][1], credit:TRACKS[q.k][3] || '' };
+  try { await update(R(H.code), upd); } catch (e) { toast(fbError(e)); }
+  Object.entries(upd).forEach(([k,v]) => { if (k.startsWith('scores/')) H.scores[k.slice(7)] = v; });
+  renderReveal(q, counts);
+};
+
+function renderReveal(q, counts){
+  const th = THEMES[TRACKS[q.k][0]];
+  $('hr-num').textContent = `Extrait ${H.i+1} / ${H.plan.length}`;
+  $('hr-theme').textContent = `${th.icon} ${th.label}`;
+  const [a, ...b] = TRACKS[q.k][1].split(' — ');
+  $('hr-answer').textContent = a;
+  $('hr-src').textContent = b.length ? '« ' + b.join(' — ') + ' »' : (TRACKS[q.k][3] || q.info?.src || '');
+  const img = $('hr-cover'); if (q.info?.cover) { img.src = q.info.cover; img.classList.remove('hidden'); } else img.classList.add('hidden');
+  $('hr-opts').innerHTML = q.opts.map((k,j) =>
+    `<div class="opt o${j} ${j===q.c?'good':'dim'}"><span class="ic">${ICONS[j]}</span><div>${optLabel(TRACKS[k][1])}</div>${counts?`<span class="cnt">${counts[j]}</span>`:''}</div>`).join('');
+  const rk = ranking(H.scores, H.players);
+  $('hr-lb').innerHTML = rk.slice(0, 8).map((r,j) =>
+    `<li><span class="rk">${MEDALS[j] || j+1}</span><span class="nm">${esc(r.name)}</span><span class="dl">${r.last && r.last.i===H.i && r.last.pts ? '+'+r.last.pts : ''}</span><span class="pts">${r.score}</span></li>`).join('')
+    || '<li class="muted">Aucun joueur</li>';
+  $('next-btn').textContent = H.i + 1 < H.plan.length ? 'Extrait suivant →' : 'Voir le podium 🏆';
+  show('s-hr');
+}
+
+async function endGame(){
+  stopAudio();
+  const rk = ranking(H.scores, H.players);
+  try { await set(R(H.code, 'state'), { phase:'end', g:H.g, n:H.plan.length }); } catch (e) { toast(fbError(e)); }
+  store.del('bt_host');
+  const order = [1,0,2];
+  $('podium').innerHTML = order.map(j => rk[j] ? `<div class="pod p${j+1}"><div class="who">${esc(rk[j].name)}</div><div class="sc">${rk[j].score} pts</div><div class="blk">${MEDALS[j]}</div></div>` : '').join('');
+  $('end-lb').innerHTML = rk.map((r,j) => `<li><span class="rk">${MEDALS[j] || j+1}</span><span class="nm">${esc(r.name)}</span><span class="pts">${r.score}</span></li>`).join('');
+  show('s-hend');
+  confetti();
+}
+function confetti(){
+  const box = document.createElement('div'); box.className = 'confetti';
+  const cols = ['#ff9933','#99cc00','#0066cc','#cc0066','#fff','#ffd23f'];
+  for (let k = 0; k < 120; k++) {
+    const i = document.createElement('i');
+    i.style.left = Math.random()*100 + 'vw'; i.style.background = cols[k % cols.length];
+    i.style.animationDuration = (2.5 + Math.random()*2.5) + 's'; i.style.animationDelay = Math.random()*1.5 + 's';
+    box.appendChild(i);
+  }
+  document.body.appendChild(box); setTimeout(() => box.remove(), 7000);
+}
+
+window.replaySamePlayers = () => { H.i = -1; H.prepared.clear(); goSetup(); };
+window.closeRoom = async () => {
+  try { await set(R(H.code, 'state'), { phase:'closed' }); } catch {}
+  H.unsubs.forEach(u => u()); H.unsubs = []; H.code = null; store.del('bt_host');
+  $('hdr-code').classList.add('hidden'); $('vol-box').classList.add('hidden');
+  history.replaceState(null, '', location.pathname); goHome();
+};
+
+window.resumeGame = async () => {
+  const s = store.get('bt_host'); if (!s) return;
+  unlockAudio();
+  try {
+    const m = await get(R(s.code, 'meta'));
+    if (!m.exists() || m.val().host !== H.uid) { store.del('bt_host'); toast('Cette partie ne peut plus être reprise.'); goSetup(); return; }
+  } catch (e) { toast(fbError(e)); return; }
+  Object.assign(H, { code:s.code, plan:s.plan, spares:s.spares || {}, i:s.i, cfg:s.cfg, g:s.g });
+  listenRoom();
+  const q = H.plan[H.i];
+  try { q.info = await trackInfo(q.k); } catch {}
+  await new Promise(r => setTimeout(r, 600)); // laisse arriver joueurs et scores
+  // si l'extrait était en cours, on le révèle ; sinon on réaffiche sa réponse
+  const st = (await get(R(H.code, 'state'))).val() || {};
+  if (st.phase === 'question' && st.i === H.i) { H.revealing = false; await revealNow(); }
+  else renderReveal(q, null);
+};
+
+/* =====================================================================
+   JOUEUR
+   ===================================================================== */
+const P = { code:null, name:'', uid:null, state:null, scores:{}, players:{}, answered:{}, timer:null, unsubs:[], joined:false };
+
+window.goJoin = () => {
+  $('join-err').classList.add('hidden');
+  const s = store.get('bt_player');
+  if (s && !$('j-name').value) $('j-name').value = s.name || '';
+  show('s-join');
+  setTimeout(() => ($('j-code').value.length === 4 ? $('j-name') : $('j-code')).focus(), 50);
+};
+$('j-code').addEventListener('input', e => { e.target.value = e.target.value.replace(/\D/g,'').slice(0,4); if (e.target.value.length === 4 && !$('j-name').value) $('j-name').focus(); });
+$('j-name').addEventListener('keydown', e => { if (e.key === 'Enter') joinRoom(); });
+
+window.joinRoom = async () => {
+  const code = $('j-code').value.trim(), name = $('j-name').value.trim().replace(/\s+/g,' ');
+  const err = $('join-err'); err.classList.add('hidden');
+  const fail = m => { err.textContent = m; err.classList.remove('hidden'); };
+  if (!/^\d{4}$/.test(code)) return fail('Le code fait 4 chiffres.');
+  if (!name) return fail('Écris ton prénom ou le nom de ton équipe.');
+  const btn = $('join-btn'); btn.disabled = true;
+  try {
+    const [m, st, pl] = await Promise.all([get(R(code,'meta')), get(R(code,'state')), get(R(code,'players'))]);
+    const s = st.val();
+    if (!m.exists() || !s || s.phase === 'closed') return fail('Aucune partie avec ce code. Vérifie le code affiché sur l\'écran.');
+    const players = pl.val() || {};
+    const taken = Object.entries(players).some(([id,p]) => id !== P.uid && p.name.toLowerCase() === name.toLowerCase());
+    if (taken) return fail('Ce nom est déjà pris, choisis-en un autre.');
+    await set(R(code, `players/${P.uid}`), { name, joined: players[P.uid]?.joined || Date.now() });
+    store.set('bt_player', { code, name });
+    enterGame(code, name);
+  } catch (e) { fail(fbError(e)); }
+  finally { btn.disabled = false; }
+};
+
+function enterGame(code, name){
+  P.code = code; P.name = name; P.joined = true; P.state = null;
+  P.unsubs.forEach(u => u()); P.unsubs = [];
+  history.replaceState(null, '', location.pathname + '?r=' + code);
+  $('hdr-me').textContent = '👤 ' + name; $('hdr-me').classList.remove('hidden');
+  P.unsubs.push(onValue(R(code, 'players'), s => {
+    P.players = s.val() || {};
+    if (P.state?.phase === 'lobby') renderPlayer();
+    if (P.joined && !P.players[P.uid]) { leave('Tu as été retiré de la partie.'); }
+  }));
+  P.unsubs.push(onValue(R(code, 'scores'), s => { P.scores = s.val() || {}; if (P.state?.phase === 'reveal' || P.state?.phase === 'end') renderPlayer(); }));
+  P.unsubs.push(onValue(R(code, 'state'), s => { P.state = s.val(); renderPlayer(); }));
+  show('s-play'); keepAwake();
+}
+function leave(msg){
+  P.unsubs.forEach(u => u()); P.unsubs = []; P.joined = false; P.code = null; clearInterval(P.timer);
+  $('hdr-me').classList.add('hidden');
+  goJoin(); if (msg) { $('join-err').textContent = msg; $('join-err').classList.remove('hidden'); }
+}
+
+let serverOffset = 0;
+function renderPlayer(){
+  const s = P.state, body = $('play-body');
+  clearInterval(P.timer);
+  if (!s || s.phase === 'closed') return leave("L'animateur a terminé la partie. Merci d'avoir joué !");
+  const me = P.scores[P.uid] || { score: 0 };
+  const rk = ranking(P.scores, P.players), pos = rk.findIndex(r => r.id === P.uid) + 1;
+  const statBox = `<div class="card stat"><div><b>${me.score}</b><span>points</span></div><div><b>${pos ? pos + (pos===1?'er':'e') : '–'}</b><span>sur ${rk.length}</span></div></div>`;
+
+  if (s.phase === 'lobby') {
+    body.innerHTML = `<span class="hero">🎉</span><h2>C'est bon, ${esc(P.name)} !</h2>
+      <p class="sub">Tu es dans la partie. Regarde l'écran principal :<br>ça commence dès que l'animateur lance.</p>
+      <div class="spinner"></div><p class="muted">${Object.keys(P.players).length} joueur(s) connecté(s)</p>
+      <button class="btn btn-ghost btn-sm" style="margin-top:1.5rem" onclick="quitGame()">Quitter</button>`;
+    return;
+  }
+  if (s.phase === 'question') {
+    const mine = P.answered[`${P.code}:${s.g}:${s.i}`];
+    const th = THEMES[s.th] || {icon:'🎵', label:''};
+    body.innerHTML = `<div class="ptop"><span>Extrait ${s.i+1} / ${s.n}</span><span>${th.icon} ${th.label}</span></div>
+      <div class="pbar"><i id="p-bar"></i></div>
+      ${mine !== undefined ? `<p class="sub" style="margin:.5rem 0 1rem;font-weight:700">✓ Réponse envoyée ! Attends la révélation…</p>` : `<p class="sub" style="margin:.25rem 0 1rem;font-weight:700">🎧 Qu'est-ce que c'est ?</p>`}
+      <div class="opts">${s.opts.map((o,j) => `<button class="opt o${j} ${mine===j?'sel':''} ${mine!==undefined&&mine!==j?'dim':''}" ${mine!==undefined?'disabled':''} onclick="answer(${j})"><span class="ic">${ICONS[j]}</span><div>${optLabel(o)}</div></button>`).join('')}</div>`;
+    const tick = () => {
+      const el = (Date.now() + serverOffset - (s.startAt || Date.now())) / 1000;
+      const left = Math.max(0, 1 - el / s.dur);
+      const b = $('p-bar'); if (b) b.style.width = (left*100) + '%';
+      if (left <= 0) clearInterval(P.timer);
+    };
+    tick(); P.timer = setInterval(tick, 200);
+    return;
+  }
+  if (s.phase === 'reveal') {
+    const last = me.last && me.last.i === s.i ? me.last : null;
+    let cls = 'none', em = '⏱️', t = 'Trop tard !', p = '';
+    if (last && last.ok) { cls = 'ok'; em = '🎉'; t = 'Bonne réponse !'; p = `+${last.pts} points`; }
+    else if (last && last.c >= 0) { cls = 'ko'; em = '😬'; t = 'Raté…'; }
+    else if (last) { t = 'Temps écoulé !'; }
+    else { em = '⏳'; t = 'Calcul des points…'; }
+    body.innerHTML = `<div class="result ${cls}"><div class="em">${em}</div><div class="t">${t}</div>${p?`<div class="p">${p}</div>`:''}
+      <p style="margin-top:.75rem;font-size:.95rem">C'était <b>${esc(s.answer)}</b>${s.credit ? `<br><span style="opacity:.85">${esc(s.credit)}</span>` : ''}</p></div>${statBox}
+      <p class="muted" style="margin-top:1rem">Prochain extrait dans un instant…</p>`;
+    return;
+  }
+  if (s.phase === 'end') {
+    const em = pos === 1 ? '🏆' : pos <= 3 ? MEDALS[pos-1] : '🎵';
+    body.innerHTML = `<span class="hero">${em}</span><h1>${pos === 1 ? 'Victoire !' : 'Partie terminée'}</h1>
+      <p class="sub">${pos ? `Tu finis <b>${pos}${pos===1?'er':'e'}</b> sur ${rk.length}` : ''}</p>${statBox}
+      <div class="card" style="margin-top:1rem;text-align:left"><ol class="lb">${rk.slice(0,5).map((r,j)=>`<li><span class="rk">${MEDALS[j]||j+1}</span><span class="nm">${esc(r.name)}</span><span class="pts">${r.score}</span></li>`).join('')}</ol></div>
+      <p class="muted" style="margin-top:1rem">Reste connecté si l'animateur relance une partie.</p>`;
+    if (pos === 1) confetti();
+  }
+}
+window.answer = async j => {
+  const s = P.state; if (!s || s.phase !== 'question') return;
+  const key = `${P.code}:${s.g}:${s.i}`; if (P.answered[key] !== undefined) return;
+  P.answered[key] = j; renderPlayer();
+  if (navigator.vibrate) navigator.vibrate(30);
+  try { await set(R(P.code, `answers/${s.i}/${P.uid}`), { c: j, at: serverTimestamp() }); }
+  catch (e) { delete P.answered[key]; renderPlayer(); toast(/permission/i.test(e.code||'') ? 'Réponse déjà enregistrée.' : fbError(e)); }
+};
+window.quitGame = async () => {
+  if (!confirm('Quitter la partie ?')) return;
+  const code = P.code; P.joined = false;
+  try { await update(R(code), { [`players/${P.uid}`]: null }); } catch {}
+  store.del('bt_player'); leave();
+};
+
+/* ====== DÉMARRAGE ====== */
+window.goHome = () => show('s-home');
+
+async function boot(){
+  try {
+    const user = await new Promise((res, rej) => {
+      const un = onAuthStateChanged(auth, u => { if (u) { un(); res(u); } }, rej);
+      signInAnonymously(auth).catch(rej);
+    });
+    H.uid = P.uid = user.uid;
+  } catch (e) {
+    $('boot-err-msg').textContent = fbError(e); $('boot-err').classList.remove('hidden'); show('s-home'); return;
+  }
+  onValue(ref(db, '.info/serverTimeOffset'), s => serverOffset = s.val() || 0);
+  const r = new URLSearchParams(location.search).get('r');
+  const saved = store.get('bt_player');
+  if (r && /^\d{4}$/.test(r)) {
+    $('j-code').value = r;
+    // rejoint automatiquement après un rechargement de page
+    if (saved && saved.code === r) {
+      try {
+        const [pl, st] = await Promise.all([get(R(r, `players/${P.uid}`)), get(R(r, 'state'))]);
+        if (pl.exists() && st.exists() && st.val().phase !== 'closed') return enterGame(r, pl.val().name);
+      } catch {}
+    }
+    return goJoin();
+  }
+  show('s-home');
+}
+boot();
 </script>
 </body>
 </html>
