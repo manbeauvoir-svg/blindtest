@@ -12,7 +12,7 @@ Les extraits de 30 secondes viennent de Deezer et sont joués directement dans l
 3. Les joueurs scannent le QR code ou tapent le code à 4 chiffres sur leur téléphone.
 4. Cliquer sur **Lancer la partie**. La réponse est révélée quand tout le monde a répondu ou quand le temps est écoulé.
 
-Une bonne réponse rapporte de 500 à 1000 points selon la rapidité. Une mauvaise réponse ou une absence de réponse rapporte 0 point.
+Une bonne réponse rapporte de 5 à 10 points selon la rapidité (10 si on répond tout de suite, 5 à la dernière seconde). Une mauvaise réponse ou une absence de réponse rapporte 0 point.
 
 Si l'animateur recharge sa page par erreur, il peut cliquer sur **Animer une partie** puis sur **Reprendre la partie**.
 Si un joueur recharge sa page, il revient automatiquement dans la partie.

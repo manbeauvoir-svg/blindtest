@@ -238,7 +238,7 @@ footer a{color:#fff}
       </div>
       <div class="field" style="margin-top:.25rem"><label class="lbl">Tu joues aussi sur cet écran ? Ton prénom (facultatif)</label>
         <input class="inp" id="cfg-me" maxlength="20" placeholder="Laisse vide si seuls les téléphones jouent"></div>
-      <p class="muted">Bonne réponse : de 500 à 1000 points selon la rapidité.</p>
+      <p class="muted">Bonne réponse : de 5 à 10 points selon la rapidité.</p>
     </div>
     <div id="setup-err" class="err hidden" style="margin-top:1rem"></div>
     <div class="stack" style="margin-top:1.25rem">
@@ -355,6 +355,7 @@ footer a{color:#fff}
 <!-- JOUEUR : JEU (un seul écran, contenu changeant) -->
 <section id="s-play" class="screen player">
   <div class="wrap" id="play-body"></div>
+  <p style="text-align:center;padding:0 1rem 1.5rem"><button class="btn btn-ghost btn-sm" onclick="location.reload()">🔄 Ça bloque ? Actualiser</button></p>
 </section>
 
 <footer id="footer">Extraits musicaux fournis par <a href="https://www.deezer.com" target="_blank" rel="noopener">Deezer</a></footer>
@@ -525,6 +526,7 @@ const MEDALS = ['🥇','🥈','🥉'];
 /* ====== OUTILS ====== */
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const soon = (p, ms = 5000) => Promise.race([p, new Promise((_, rej) => setTimeout(() => { const e = new Error('timeout'); e.code = 'timeout'; rej(e); }, ms))]);
 const shuffle = a => { const r=[...a]; for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];} return r; };
 const R = (code, p='') => ref(db, `rooms/${code}${p ? '/'+p : ''}`);
 const store = {
@@ -561,7 +563,23 @@ let wakeLock = null;
 async function keepAwake(){
   try { if ('wakeLock' in navigator && !wakeLock) { wakeLock = await navigator.wakeLock.request('screen'); wakeLock.addEventListener('release', () => wakeLock = null); } } catch {}
 }
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && (H.code || P.code)) keepAwake(); });
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'visible') return;
+  if (H.code || P.code) keepAwake();
+  if (P.code && P.joined) resyncPlayer();
+});
+async function resyncPlayer(){
+  const code = P.code; if (!code || !P.joined) return;
+  try {
+    const [st, sc] = await soon(Promise.all([get(R(code, 'state')), get(R(code, 'scores'))]), 6000);
+    if (P.code !== code) return;
+    const nst = st.val(), nsc = sc.val() || {};
+    if (JSON.stringify(nst) !== JSON.stringify(P.state) || JSON.stringify(nsc) !== JSON.stringify(P.scores)) {
+      P.state = nst; P.scores = nsc; renderPlayer();
+    }
+  } catch {}
+}
+setInterval(() => { if (P.code && P.joined && document.visibilityState === 'visible') resyncPlayer(); }, 6000);
 
 /* ====== DEEZER (extraits de 30 s) ====== */
 function jsonp(url){
@@ -763,9 +781,12 @@ window.nextQuestion = async () => {
   H.prepared.delete(i);
   const q = H.plan[i];
   try {
-    await set(R(H.code, 'state'), { phase:'question', g:H.g, i, n:H.plan.length, dur:H.cfg.dur, th:TRACKS[q.k][0],
-      opts: q.opts.map(k => TRACKS[k][1]), startAt: serverTimestamp() });
-  } catch (e) { $('next-btn').disabled = false; toast(fbError(e)); return; }
+    await soon(set(R(H.code, 'state'), { phase:'question', g:H.g, i, n:H.plan.length, dur:H.cfg.dur, th:TRACKS[q.k][0],
+      opts: q.opts.map(k => TRACKS[k][1]), startAt: serverTimestamp() }));
+  } catch (e) {
+    if (e.code !== 'timeout') { $('next-btn').disabled = false; toast(fbError(e)); return; }
+    toast('Connexion lente… la partie continue.');
+  }
   $('next-btn').disabled = false;
   renderHostQuestion(q);
   deck.currentTime = 0; deck.play().catch(() => toast('Clique sur « Tester le son » si la musique ne démarre pas.'));
@@ -817,11 +838,11 @@ window.revealNow = async () => {
   clearInterval(H.timer);
   if (H.unsubAns) { H.unsubAns(); H.unsubAns = null; }
   const i = H.i, q = H.plan[i], durMs = H.cfg.dur * 1000;
-  let answers = {}, startAt = 0;
+  let answers = H.answers || {}, startAt = 0;
   try {
-    const [a, st] = await Promise.all([get(R(H.code, `answers/${i}`)), get(R(H.code, 'state/startAt'))]);
+    const [a, st] = await soon(Promise.all([get(R(H.code, `answers/${i}`)), get(R(H.code, 'state/startAt'))]));
     answers = a.val() || {}; startAt = st.val() || 0;
-  } catch (e) { toast(fbError(e)); }
+  } catch (e) { if (e.code !== 'timeout') toast(fbError(e)); }
   const counts = [0,0,0,0], upd = {};
   for (const id of Object.keys(H.players)) {
     const a = answers[id], prev = H.scores[id]?.score || 0;
@@ -831,13 +852,13 @@ window.revealNow = async () => {
       if (a.c === q.c) {
         ok = true;
         const el = Math.min(1, Math.max(0, ((a.at || startAt) - startAt) / durMs));
-        pts = Math.round(1000 - 500 * el);
+        pts = Math.round(10 - 5 * el);
       }
     }
     upd[`scores/${id}`] = { score: prev + pts, last: { i, pts, ok, c: a ? a.c : -1 } };
   }
   upd.state = { phase:'reveal', g:H.g, i, n:H.plan.length, th:TRACKS[q.k][0], opts:q.opts.map(k => TRACKS[k][1]), correct:q.c, answer:TRACKS[q.k][1], credit:TRACKS[q.k][3] || '' };
-  try { await update(R(H.code), upd); } catch (e) { toast(fbError(e)); }
+  try { await soon(update(R(H.code), upd)); } catch (e) { toast(e.code === 'timeout' ? 'Connexion lente… les téléphones vont se mettre à jour.' : fbError(e)); }
   Object.entries(upd).forEach(([k,v]) => { if (k.startsWith('scores/')) H.scores[k.slice(7)] = v; });
   renderReveal(q, counts);
 };
@@ -1000,7 +1021,7 @@ function renderPlayer(){
   if (s.phase === 'reveal') {
     const last = me.last && me.last.i === s.i ? me.last : null;
     let cls = 'none', em = '⏱️', t = 'Trop tard !', p = '';
-    if (last && last.ok) { cls = 'ok'; em = '🎉'; t = 'Bonne réponse !'; p = `+${last.pts} points`; }
+    if (last && last.ok) { cls = 'ok'; em = '🎉'; t = 'Bonne réponse !'; p = `+${last.pts} point${last.pts > 1 ? 's' : ''}`; }
     else if (last && last.c >= 0) { cls = 'ko'; em = '😬'; t = 'Raté…'; }
     else if (last) { t = 'Temps écoulé !'; }
     else { em = '⏳'; t = 'Calcul des points…'; }
